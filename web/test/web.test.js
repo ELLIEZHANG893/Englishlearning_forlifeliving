@@ -37,7 +37,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ssp-web-'));
 const db = openDb(':memory:');
 const photos = createPhotoStore(path.join(tmp, 'photos'));
 const api = createApi({ db, ai, photos, limits: { newUsersPerIpDaily: 5, detectPerIpDaily: 1000, detectGlobalDaily: 1000 } });
-const server = createApp({ api, photos });
+const server = createApp({ api, photos, scenes: require('../server/scenes').loadScenes(path.join(__dirname, '..', 'content', 'scenes')) });
 let base;
 
 test.before(() => new Promise((resolve) => server.listen(0, '127.0.0.1', () => { base = `http://127.0.0.1:${server.address().port}`; resolve(); })));

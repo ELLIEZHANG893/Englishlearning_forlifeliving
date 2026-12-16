@@ -211,3 +211,51 @@ footer.site a { color: var(--muted); text-decoration: underline; }
   .recent { grid-template-columns: repeat(6, 1fr); }
   .grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* 场景课 */
+.btn-sm { min-height: 34px; padding: 0 14px; font-size: 14px; font-weight: 500; }
+.btn-plain.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+.grow { flex: 1; min-width: 0; }
+.scenes-hero { padding: 8px 0 16px; }
+.scenes-hero h1 { font-size: 24px; margin-bottom: 6px; }
+.scene-card { display: flex; gap: 14px; align-items: flex-start; }
+.scene-icon { font-size: 32px; line-height: 1.2; }
+.scene-title { display: block; font-weight: 700; font-size: 17px; }
+.scene-en, .scene-sum { display: block; }
+.scene-sum { margin-top: 2px; color: var(--text); opacity: 0.75; }
+.back { display: inline-block; margin-bottom: 8px; }
+.scene-head { display: flex; gap: 14px; align-items: center; }
+.scene-head h1 { font-size: 24px; }
+.scene-big-icon { font-size: 52px; }
+.scene-summary { margin: 10px 0 14px; }
+.dialog-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.roleplay-hint { margin-bottom: 10px; }
+.dialogue { display: flex; flex-direction: column; gap: 10px; }
+.bubble-row { display: flex; flex-direction: column; align-items: flex-start; max-width: 86%; }
+.bubble-row.role-B { align-self: flex-end; align-items: flex-end; }
+.who { font-size: 12px; color: var(--muted); margin: 0 6px 2px; }
+.bubble { text-align: left; background: var(--bg); border-radius: 4px 16px 16px 16px; padding: 10px 14px; transition: box-shadow 0.2s; }
+.role-B .bubble { background: var(--accent-soft); border-radius: 16px 4px 16px 16px; }
+.bubble.playing { box-shadow: 0 0 0 2px var(--accent); }
+.b-en { display: block; font-size: 16px; }
+.b-zh { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.hide-zh .b-zh { display: none; }
+/* 角色扮演：自己的台词先只显示中文 */
+.roleplay .role-B .bubble:not(.revealed) .b-en { color: transparent; text-shadow: 0 0 8px rgba(232, 96, 60, 0.55); user-select: none; }
+.roleplay .role-B .bubble:not(.revealed) .b-zh { display: block; color: var(--text); font-size: 15px; }
+.phrase { display: flex; gap: 8px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.phrase:last-of-type { border-bottom: 0; }
+.phrase-main { flex: 1; text-align: left; }
+.note { display: block; font-size: 13px; color: var(--warn); margin-top: 2px; }
+.star { font-size: 24px; line-height: 1; color: var(--muted); padding: 4px; }
+.star.on { color: var(--accent); }
+.word-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: flex; flex-direction: column; align-items: flex-start; background: var(--bg); border-radius: 10px; padding: 6px 12px; text-align: left; }
+.tips p + p { margin-top: 8px; }
+.scene-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.scene-nav .right-align { text-align: right; }
+.scene-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 42%; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scroll-snap-type: x mandatory; }
+.scene-strip .card { margin: 0; scroll-snap-align: start; }
+.scene-strip .scene-icon { font-size: 26px; }
+.phrase-q { font-size: 22px; font-weight: 700; margin: 12px 0 4px; }
+@media (min-width: 720px) { .scene-strip { grid-auto-columns: 30%; } }

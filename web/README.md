@@ -1,6 +1,9 @@
 # 随手拍英语 · 网页版
 
-小程序功能的网页版，任何人用浏览器打开就能用：拍照 / 选图识别 → 单词卡（发音、生活例句、搭配、易混词、英美差异）→ 自动归类进卡包 → 间隔复习 → 分享链接和分享图。
+小程序功能的网页版，任何人用浏览器打开就能用：
+
+- **拍照学单词**：拍照 / 选图识别 → 单词卡（发音、生活例句、搭配、易混词、英美差异）→ 自动归类进卡包 → 间隔复习 → 分享链接和分享图。
+- **生活场景课**（`/scenes`）：超市结账、餐厅点餐、问路、看医生等 12 个场景，每个一段情景对话 + 必会句子 + 关键词 + 小贴士。可以点读、整段播放、角色扮演（自己的台词先只显示中文），收藏的句子和单词一起按记忆曲线复习。
 
 - 不依赖微信，**不用注册**：第一次识别时自动建匿名账号（浏览器 Cookie）。换设备用「我的 → 生成登录码」。
 - 识别提示词、模型输出清洗、额度和复习排期**直接复用** `cloudfunctions/api/lib/`，两端规则一致。
@@ -68,6 +71,22 @@ docker run -d --name suishoupai -p 3000:3000 -v suishoupai-data:/data \
 
 和小程序一样用有道词典公开发音地址，加载失败时自动改用浏览器自带的语音合成。正式运营建议换成自有 TTS 服务。
 
+## 场景课内容
+
+内容在 `content/scenes/`，一个场景一个 JSON，`index.json` 决定分类和顺序。启动时会校验格式，不合格直接报错，`npm test` 也会检查。
+
+- 场景页由服务端直接渲染（`/scenes`、`/scenes/<id>`），带标题、描述、og 标签和 `/sitemap.xml`，方便搜索引擎收录。访问时不调用模型，没有费用。
+- 收藏只按句子序号保存，服务端从内容文件取文字，不接受用户提交的句子内容。
+
+### 加新场景
+
+```bash
+cd web
+AI_API_KEY=xxx node scripts/gen-scene.js opening-a-bank-account 银行开户 办事 "第一次去银行开储蓄账户"
+```
+
+生成的草稿在 `content/scenes/drafts/`，**人工检查改好**后移到 `content/scenes/`，把 id 加进 `index.json` 的 `scenes`（新分类同时加进 `categories`），再跑 `npm test`。也可以不用脚本，照现有文件的格式直接手写。
+
 ## 和小程序的区别
 
 | | 小程序 | 网页版 |
@@ -91,6 +110,10 @@ web/
     ai.js          真实模型（复用云函数 lib/ai.js 和 prompts.js）
     mock-ai.js     假模型
     share-page.js  公开分享页（服务端渲染，带 og 标签）
+    scenes.js      场景课内容加载和校验
+    scene-pages.js 场景列表页、场景页、sitemap
+  content/scenes/  场景课内容（JSON）
+  scripts/         gen-scene.js：用模型生成场景草稿
   public/          前端：index.html、app.js、js/、styles.css、privacy.html
   test/            接口级测试（内存数据库 + 假模型）
 ```

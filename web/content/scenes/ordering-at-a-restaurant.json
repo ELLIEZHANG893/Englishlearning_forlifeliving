@@ -1,0 +1,44 @@
+{
+  "id": "ordering-at-a-restaurant",
+  "title": "餐厅点餐",
+  "titleEn": "Ordering at a restaurant",
+  "category": "餐饮",
+  "icon": "🍽️",
+  "summary": "从进门报人数到点菜、忌口、结账，一顿饭要用的话都在这里。",
+  "roles": { "A": { "en": "Server", "zh": "服务员" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "A", "en": "Hi, welcome in! How many?", "zh": "你好，欢迎！几位？" },
+    { "role": "B", "en": "Just two, please.", "zh": "就两位。" },
+    { "role": "A", "en": "Right this way. Can I get you something to drink?", "zh": "这边请。先喝点什么吗？" },
+    { "role": "B", "en": "Just water for now, thanks.", "zh": "先来杯水就好，谢谢。" },
+    { "role": "A", "en": "Are you ready to order, or do you need a few more minutes?", "zh": "可以点餐了吗，还是再看几分钟？" },
+    { "role": "B", "en": "I think we're ready. What do you recommend?", "zh": "可以了。你推荐什么？" },
+    { "role": "A", "en": "The salmon is really popular. It comes with rice and a side salad.", "zh": "三文鱼很受欢迎，配米饭和一份小沙拉。" },
+    { "role": "B", "en": "I'll have the salmon. Does it have any nuts in it? I'm allergic.", "zh": "我要三文鱼。里面有坚果吗？我过敏。" },
+    { "role": "A", "en": "No nuts, but I'll let the kitchen know just to be safe.", "zh": "没有坚果，不过保险起见我会跟厨房说一声。" },
+    { "role": "B", "en": "Thank you. And could we get the check when you have a chance?", "zh": "谢谢。方便的时候帮我们拿一下账单好吗？" },
+    { "role": "A", "en": "Of course. Will that be together or separate?", "zh": "当然。一起付还是分开付？" },
+    { "role": "B", "en": "Together, please.", "zh": "一起付。" }
+  ],
+  "phrases": [
+    { "en": "Just two, please.", "zh": "就两位。" },
+    { "en": "What do you recommend?", "zh": "你推荐什么？" },
+    { "en": "I'll have the salmon.", "zh": "我要三文鱼。", "note": "点菜用 I'll have...，比 I want... 礼貌" },
+    { "en": "I'm allergic to nuts.", "zh": "我对坚果过敏。" },
+    { "en": "Could we get the check?", "zh": "可以结账吗？", "note": "美国说 check，英国说 bill" },
+    { "en": "Can I get this to go?", "zh": "这个能打包吗？", "note": "剩菜打包也可以说 Can I get a box?" },
+    { "en": "Separate checks, please.", "zh": "分开付。" }
+  ],
+  "words": [
+    { "en": "appetizer", "zh": "开胃菜" },
+    { "en": "entrée", "zh": "（美）主菜" },
+    { "en": "side", "zh": "配菜" },
+    { "en": "check", "zh": "账单" },
+    { "en": "tip", "zh": "小费" },
+    { "en": "to go", "zh": "外带，打包" }
+  ],
+  "tips": [
+    "在美国餐厅一般付 15%～20% 的小费，账单上常有 tip 一栏让你自己填。",
+    "When you have a chance（你方便的时候）放在请求后面，语气会客气很多。"
+  ]
+}

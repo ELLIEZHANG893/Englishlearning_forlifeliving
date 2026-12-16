@@ -5,13 +5,14 @@ const path = require('path');
 const { AppError } = require('./api');
 const { MAX_IMAGE_BYTES, MIME } = require('./photos');
 const { renderSharePage, renderNotFound } = require('./share-page');
+const { renderSceneList, renderScene, renderSitemap } = require('./scene-pages');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const COOKIE = 'sid';
 const COOKIE_MAX_AGE = 2 * 365 * 24 * 3600;
 
 const STATIC_TYPES = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.txt': 'text/plain; charset=utf-8'
 };
@@ -80,7 +81,7 @@ function send(res, status, body, headers = {}) {
   res.end(data);
 }
 
-function createApp({ api, photos, options = {} }) {
+function createApp({ api, photos, scenes, options = {} }) {
   const trustProxy = !!options.trustProxy;
   const publicUrl = (options.publicUrl || '').replace(/\/+$/, '');
 
@@ -123,6 +124,12 @@ function createApp({ api, photos, options = {} }) {
     ['GET', /^\/api\/decks$/, (c) => api.listDecks(c.userId, { mode: c.query.get('mode') }), true],
     ['POST', /^\/api\/decks$/, async (c) => api.createDeck(c.userId, await readJson(c.req)), true],
     ['DELETE', /^\/api\/decks\/([\w-]+)$/, (c) => api.deleteDeck(c.userId, { deckId: c.params[0] }), true],
+    ['GET', /^\/api\/scenes$/, () => ({ categories: scenes.categories, list: scenes.summaries() })],
+    ['GET', /^\/api\/scenes\/([\w-]+)\/saved$/, (c) => api.getSavedInScene(c.userId, { sceneId: c.params[0] })],
+    ['POST', /^\/api\/scenes\/([\w-]+)\/phrases$/, async (c) => api.savePhrases(c.userId, Object.assign(await readJson(c.req), { sceneId: c.params[0] })), 'create'],
+    ['DELETE', /^\/api\/scenes\/([\w-]+)\/phrases\/(\d+)$/, (c) => api.unsavePhrase(c.userId, { sceneId: c.params[0], index: c.params[1] }), true],
+    ['GET', /^\/api\/phrases$/, (c) => api.listPhrases(c.userId), true],
+    ['DELETE', /^\/api\/phrases\/([\w-]+)$/, (c) => api.deletePhrase(c.userId, { phraseId: c.params[0] }), true],
     ['GET', /^\/api\/review$/, (c) => api.getReviewSession(c.userId, Object.fromEntries(c.query)), true],
     ['POST', /^\/api\/review$/, async (c) => api.submitReview(c.userId, await readJson(c.req)), true],
     ['PUT', /^\/api\/settings\/voice$/, async (c) => api.setVoice(c.userId, await readJson(c.req)), true],
@@ -185,6 +192,10 @@ function createApp({ api, photos, options = {} }) {
     });
   }
 
+  function sendHtml(res, status, html) {
+    send(res, status, html, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+  }
+
   function serveShare(req, res, cardId) {
     let card;
     try { card = api.getSharedCard(null, { cardId }); } catch (e) { card = null; }
@@ -203,6 +214,13 @@ function createApp({ api, photos, options = {} }) {
     if (m) return servePhoto(req, res, m[1]);
     m = p.match(/^\/s\/([\w-]+)$/);
     if (m) return serveShare(req, res, m[1]);
+    if (p === '/scenes' || p === '/scenes/') return sendHtml(res, 200, renderSceneList(scenes, origin(req)));
+    m = p.match(/^\/scenes\/([\w-]+)$/);
+    if (m) {
+      const scene = scenes.get(m[1]);
+      return scene ? sendHtml(res, 200, renderScene(scene, scenes, origin(req))) : sendHtml(res, 404, renderNotFound('这节场景课不存在'));
+    }
+    if (p === '/sitemap.xml') return send(res, 200, renderSitemap(scenes, origin(req)), { 'Content-Type': 'application/xml; charset=utf-8' });
     return serveStatic(req, res, p);
   });
 }

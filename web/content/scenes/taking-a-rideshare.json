@@ -1,0 +1,43 @@
+{
+  "id": "taking-a-rideshare",
+  "title": "打车",
+  "titleEn": "Taking a rideshare",
+  "category": "出行",
+  "icon": "🚕",
+  "summary": "上车确认身份、说清目的地、让司机在哪儿停，坐网约车不尴尬。",
+  "roles": { "A": { "en": "Driver", "zh": "司机" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "A", "en": "Hi, are you Mei?", "zh": "你好，是 Mei 吗？" },
+    { "role": "B", "en": "Yes, that's me. Are you David?", "zh": "是我。你是 David 吧？" },
+    { "role": "A", "en": "Yep. Going to the Hilton downtown, right?", "zh": "对。去市中心的希尔顿，对吗？" },
+    { "role": "B", "en": "That's right. Could you open the trunk? I have a suitcase.", "zh": "对。能开一下后备箱吗？我有个行李箱。" },
+    { "role": "A", "en": "Sure, let me get that for you.", "zh": "好，我来帮你放。" },
+    { "role": "B", "en": "Thanks. How long will it take to get there?", "zh": "谢谢。到那儿大概要多久？" },
+    { "role": "A", "en": "About twenty minutes, depending on traffic.", "zh": "二十分钟左右，看路况。" },
+    { "role": "B", "en": "Would you mind turning the AC down a little?", "zh": "能把空调调小一点吗？" },
+    { "role": "A", "en": "No problem. Is that better?", "zh": "没问题。这样好点吗？" },
+    { "role": "B", "en": "Much better, thanks. You can drop me off at the main entrance.", "zh": "好多了，谢谢。在正门放我下来就行。" },
+    { "role": "A", "en": "Here we are. Have a great stay!", "zh": "到了。住得开心！" }
+  ],
+  "phrases": [
+    { "en": "Are you David?", "zh": "你是 David 吗？", "note": "上车前先确认司机名字和车牌，是基本的安全习惯" },
+    { "en": "Could you open the trunk?", "zh": "能开一下后备箱吗？", "note": "后备箱美国说 trunk，英国说 boot" },
+    { "en": "How long will it take to get there?", "zh": "到那儿要多久？" },
+    { "en": "Would you mind turning the AC down?", "zh": "能把空调调小一点吗？", "note": "Would you mind + 动词 ing，非常客气的请求" },
+    { "en": "You can drop me off here.", "zh": "在这儿放我下来就行。" },
+    { "en": "Could you pull over up ahead?", "zh": "能在前面靠边停吗？" },
+    { "en": "Depending on traffic.", "zh": "看路况。" }
+  ],
+  "words": [
+    { "en": "rideshare", "zh": "网约车" },
+    { "en": "trunk", "zh": "（美）后备箱" },
+    { "en": "pick-up spot", "zh": "上车点" },
+    { "en": "drop off", "zh": "让（乘客）下车" },
+    { "en": "traffic", "zh": "交通，路况" },
+    { "en": "fare", "zh": "车费" }
+  ],
+  "tips": [
+    "Here we are 是“到了”的意思，听到就可以准备下车了。",
+    "网约车一般在 app 里给小费和评分，不需要当面给现金。"
+  ]
+}

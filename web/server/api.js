@@ -18,6 +18,7 @@ class AppError extends Error {
 const PAGE_SIZE = 20;
 const REVIEW_LIMIT = 20;
 const POOL_SIZE = 100;
+const PHRASE_REVIEW_LIMIT = 10;
 
 const newId = () => crypto.randomBytes(9).toString('base64url');
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
@@ -34,7 +35,7 @@ function newLoginCode() {
 }
 const normalizeCode = (code) => String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-function createApi({ db, ai, photos, limits = {} }) {
+function createApi({ db, ai, photos, scenes, limits = {} }) {
   const L = Object.assign({
     newUsersPerIpDaily: 20, // 同一 IP 每天最多新建的匿名账号
     detectPerIpDaily: 60, // 同一 IP 每天最多调用识别模型的次数
@@ -133,6 +134,7 @@ function createApi({ db, ai, photos, limits = {} }) {
       q('DELETE FROM card_decks WHERE card_id IN (SELECT id FROM cards WHERE user_id = ?)').run(userId);
       q('DELETE FROM cards WHERE user_id = ?').run(userId);
       q('DELETE FROM decks WHERE user_id = ?').run(userId);
+      q('DELETE FROM saved_phrases WHERE user_id = ?').run(userId);
       q('DELETE FROM recognitions WHERE user_id = ?').run(userId);
       q('DELETE FROM sessions WHERE user_id = ?').run(userId);
       q('DELETE FROM users WHERE id = ?').run(userId);
@@ -190,7 +192,7 @@ function createApi({ db, ai, photos, limits = {} }) {
         loggedIn: false,
         quota: summarize(null, today, false),
         voice: 'us',
-        stats: { cardCount: 0, dueCount: 0, masteredCount: 0, streak: 0 },
+        stats: { cardCount: 0, phraseCount: 0, dueCount: 0, masteredCount: 0, streak: 0 },
         recent: []
       };
     }
@@ -199,12 +201,20 @@ function createApi({ db, ai, photos, limits = {} }) {
                         COALESCE(SUM(next_review_at <= ?), 0) AS due,
                         COALESCE(SUM(stage >= ?), 0) AS mastered
                  FROM cards WHERE user_id = ?`).get(now, MASTERED_STAGE, userId);
+    const ph = q(`SELECT COUNT(*) AS total, COALESCE(SUM(next_review_at <= ?), 0) AS due
+                  FROM saved_phrases WHERE user_id = ?`).get(now, userId);
     const recent = q('SELECT * FROM cards WHERE user_id = ? ORDER BY created_at DESC LIMIT 6').all(userId).map((r) => cardView(r));
     return {
       loggedIn: true,
       quota: quotaView(user, today),
       voice: user.voice,
-      stats: { cardCount: s.total, dueCount: s.due, masteredCount: s.mastered, streak: currentStreak(userView(user), today, yesterdayOf()) },
+      stats: {
+        cardCount: s.total,
+        phraseCount: ph.total,
+        dueCount: s.due + ph.due,
+        masteredCount: s.mastered,
+        streak: currentStreak(userView(user), today, yesterdayOf())
+      },
       recent
     };
   }
@@ -476,12 +486,24 @@ function createApi({ db, ai, photos, limits = {} }) {
     return { _id: r.id, wordKey: r.word_key, en: r.en, zh: r.zh, fileID: photoUrl(r.photo), detail: { phonetic: parse(r.detail, {}).phonetic || {} } };
   }
 
+  // 复习：不限定卡包时单词和收藏的句子一起复习；kind=phrases 只复习句子；限定卡包时只复习单词
   function getReviewSession(userId, input) {
     const { sql, args } = filterSql(userId, input);
     const n = Math.min(REVIEW_LIMIT, Math.max(1, Number(input.limit) || REVIEW_LIMIT));
-    const due = q(`SELECT * FROM cards WHERE ${sql} AND next_review_at <= ? ORDER BY next_review_at ASC LIMIT ?`).all(...args, Date.now(), n);
-    const pool = q('SELECT * FROM cards WHERE user_id = ? ORDER BY created_at DESC LIMIT ?').all(userId, POOL_SIZE).map(asPoolItem);
+    const onlyPhrases = input.kind === 'phrases';
+    const withPhrases = onlyPhrases || (!input.deckId && !input.name);
+    const now = Date.now();
+    const due = onlyPhrases ? [] : q(`SELECT * FROM cards WHERE ${sql} AND next_review_at <= ? ORDER BY next_review_at ASC LIMIT ?`).all(...args, now, n);
+    const duePhrases = withPhrases
+      ? q('SELECT * FROM saved_phrases WHERE user_id = ? AND next_review_at <= ? ORDER BY next_review_at ASC LIMIT ?')
+        .all(userId, now, onlyPhrases ? n : PHRASE_REVIEW_LIMIT)
+      : [];
+    const pool = due.length ? q('SELECT * FROM cards WHERE user_id = ? ORDER BY created_at DESC LIMIT ?').all(userId, POOL_SIZE).map(asPoolItem) : [];
     const user = loadUser(userId);
+    const phraseQs = duePhrases.map((r) => {
+      const scene = scenes && scenes.get(r.scene_id);
+      return { type: 'phrase', phraseId: r.id, en: r.en, zh: r.zh, note: r.note, sceneId: r.scene_id, sceneTitle: scene ? scene.title : '' };
+    });
     return {
       voice: user.voice,
       questions: due.map((r) => {
@@ -490,11 +512,12 @@ function createApi({ db, ai, photos, limits = {} }) {
         delete qn.fileID;
         if (qn.options) qn.options = qn.options.map((o) => (o.fileID ? { cardId: o.cardId, en: o.en, photoUrl: o.fileID } : o));
         return qn;
-      })
+      }).concat(phraseQs)
     };
   }
 
-  function submitReview(userId, { cardId, grade }) {
+  function submitReview(userId, { cardId, phraseId, grade }) {
+    if (phraseId !== undefined) return submitPhraseReview(userId, { phraseId, grade });
     const r = ownedCard(userId, cardId);
     let review;
     try {
@@ -503,6 +526,83 @@ function createApi({ db, ai, photos, limits = {} }) {
       throw new AppError('BAD_REQUEST', '复习结果无效');
     }
     q('UPDATE cards SET stage = ?, next_review_at = ?, last_reviewed_at = ?, correct = ?, wrong = ? WHERE id = ?')
+      .run(review.stage, review.nextReviewAt.getTime(), review.lastReviewedAt.getTime(), review.correct, review.wrong, r.id);
+    touchStreak(userId, beijingDate());
+    return { stage: review.stage, nextReviewAt: review.nextReviewAt.getTime(), mastered: review.stage >= MASTERED_STAGE };
+  }
+
+  // ---------- 场景课：收藏句子 ----------
+
+  function sceneOf(sceneId) {
+    const scene = typeof sceneId === 'string' && scenes && scenes.get(sceneId);
+    if (!scene) throw new AppError('NOT_FOUND', '场景不存在', null, 404);
+    return scene;
+  }
+
+  // 这个场景里我收藏了哪几句（按句子内容对，内容改版后也不会错位）
+  function getSavedInScene(userId, { sceneId }) {
+    const scene = sceneOf(sceneId);
+    if (!userId) return { saved: [] };
+    const mine = new Set(q('SELECT en FROM saved_phrases WHERE user_id = ? AND scene_id = ?').all(userId, scene.id).map((r) => r.en));
+    return { saved: scene.phrases.map((p, i) => (mine.has(p.en) ? i : -1)).filter((i) => i >= 0) };
+  }
+
+  // 收藏一句或全部；只收 index 指向的内容，不接受客户端传来的文字
+  function savePhrases(userId, { sceneId, index }) {
+    const scene = sceneOf(sceneId);
+    const picks = index === 'all' ? scene.phrases : [scene.phrases[Number(index)]].filter(Boolean);
+    if (!picks.length || (index !== 'all' && !Number.isInteger(Number(index)))) throw new AppError('BAD_REQUEST', '句子不存在');
+    const now = Date.now();
+    const next = addDays(new Date(now), 1).getTime();
+    let added = 0;
+    tx(db, () => {
+      for (const p of picks) {
+        added += q(`INSERT OR IGNORE INTO saved_phrases (id, user_id, scene_id, en, zh, note, stage, next_review_at, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)`).run(newId(), userId, scene.id, p.en, p.zh, p.note || '', next, now).changes;
+      }
+    });
+    if (added) touchStreak(userId, beijingDate());
+    return Object.assign({ added }, getSavedInScene(userId, { sceneId: scene.id }));
+  }
+
+  function unsavePhrase(userId, { sceneId, index }) {
+    const scene = sceneOf(sceneId);
+    const p = scene.phrases[Number(index)];
+    if (!p) throw new AppError('BAD_REQUEST', '句子不存在');
+    q('DELETE FROM saved_phrases WHERE user_id = ? AND scene_id = ? AND en = ?').run(userId, scene.id, p.en);
+    return getSavedInScene(userId, { sceneId: scene.id });
+  }
+
+  function listPhrases(userId) {
+    const now = Date.now();
+    return {
+      list: q('SELECT * FROM saved_phrases WHERE user_id = ? ORDER BY created_at DESC').all(userId).map((r) => {
+        const scene = scenes && scenes.get(r.scene_id);
+        return {
+          phraseId: r.id, en: r.en, zh: r.zh, note: r.note, sceneId: r.scene_id,
+          sceneTitle: scene ? scene.title : '', sceneIcon: scene ? scene.icon : '💬',
+          review: { stage: r.stage, due: r.next_review_at <= now, mastered: r.stage >= MASTERED_STAGE }
+        };
+      })
+    };
+  }
+
+  function deletePhrase(userId, { phraseId }) {
+    const r = q('DELETE FROM saved_phrases WHERE id = ? AND user_id = ?').run(String(phraseId || ''), userId);
+    if (!r.changes) throw new AppError('NOT_FOUND', '句子不存在', null, 404);
+    return { deleted: true };
+  }
+
+  function submitPhraseReview(userId, { phraseId, grade }) {
+    const r = typeof phraseId === 'string' && q('SELECT * FROM saved_phrases WHERE id = ?').get(phraseId);
+    if (!r || r.user_id !== userId) throw new AppError('NOT_FOUND', '句子不存在', null, 404);
+    let review;
+    try {
+      review = schedule({ stage: r.stage, correct: r.correct, wrong: r.wrong }, grade);
+    } catch (e) {
+      throw new AppError('BAD_REQUEST', '复习结果无效');
+    }
+    q('UPDATE saved_phrases SET stage = ?, next_review_at = ?, last_reviewed_at = ?, correct = ?, wrong = ? WHERE id = ?')
       .run(review.stage, review.nextReviewAt.getTime(), review.lastReviewedAt.getTime(), review.correct, review.wrong, r.id);
     touchStreak(userId, beijingDate());
     return { stage: review.stage, nextReviewAt: review.nextReviewAt.getTime(), mastered: review.stage >= MASTERED_STAGE };
@@ -554,6 +654,7 @@ function createApi({ db, ai, photos, limits = {} }) {
     getProfile, recognize, getRecognition, saveSelections,
     getCard, listDecks, listCards, updateCard, createDeck, deleteDeck, deleteCard, setVoice,
     getReviewSession, submitReview,
+    getSavedInScene, savePhrases, unsavePhrase, listPhrases, deletePhrase,
     shareCard, unshareCard, getSharedCard, publicCard, canViewPhoto
   };
 }

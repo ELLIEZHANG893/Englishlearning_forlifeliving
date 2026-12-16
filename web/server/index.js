@@ -7,6 +7,7 @@ const { createApp } = require('./app');
 const { createPhotoStore } = require('./photos');
 const { createRealAi, hasApiKey } = require('./ai');
 const { createMockAi } = require('./mock-ai');
+const { loadScenes } = require('./scenes');
 
 const env = process.env;
 const dataDir = path.resolve(env.DATA_DIR || path.join(__dirname, '..', 'data'));
@@ -21,9 +22,11 @@ if (!mock && !hasApiKey()) {
 const int = (v, d) => (Number.isFinite(Number(v)) && v !== '' && v != null ? Number(v) : d);
 const db = openDb(path.join(dataDir, 'app.db'));
 const photos = createPhotoStore(path.join(dataDir, 'photos'));
+const scenes = loadScenes(path.join(__dirname, '..', 'content', 'scenes'));
 const api = createApi({
   db,
   photos,
+  scenes,
   ai: mock ? createMockAi() : createRealAi(),
   limits: {
     newUsersPerIpDaily: int(env.LIMIT_NEW_USERS_PER_IP, 20),
@@ -34,6 +37,7 @@ const api = createApi({
 const server = createApp({
   api,
   photos,
+  scenes,
   options: { trustProxy: env.TRUST_PROXY === 'true', publicUrl: env.PUBLIC_URL || '', secureCookie: env.COOKIE_SECURE === 'true' }
 });
 

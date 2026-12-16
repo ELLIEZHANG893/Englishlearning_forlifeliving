@@ -72,6 +72,42 @@ export function speak(text, voice = 'us') {
   }
 }
 
+// 播完再返回，用于连续播放整段对话。stop() 可以打断
+let playToken = 0;
+export function stopSpeaking() {
+  playToken++;
+  if (audioEl) audioEl.pause();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+export function speakAsync(text, voice = 'us') {
+  const token = ++playToken;
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(token === playToken); } };
+    const fallback = () => {
+      if (token !== playToken || !('speechSynthesis' in window)) return finish();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = voice === 'uk' ? 'en-GB' : 'en-US';
+      u.rate = 0.9;
+      u.onend = finish;
+      u.onerror = finish;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    };
+    if (audioEl) audioEl.pause();
+    audioEl = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=${voice === 'uk' ? 1 : 2}`);
+    audioEl.onended = finish;
+    audioEl.onpause = () => { if (token !== playToken) finish(); };
+    audioEl.onerror = fallback;
+    const p = audioEl.play();
+    if (p && p.catch) p.catch(fallback);
+    // 保险：发音服务没反应时最多等 12 秒
+    setTimeout(finish, 12000);
+  });
+}
+
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 // 压缩到长边不超过 1280 的 JPEG，减少上传时间和模型费用；同时拿到宽高
 export async function compressImage(file, maxSide = 1280, quality = 0.8) {
   let bitmap;

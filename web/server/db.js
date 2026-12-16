@@ -75,6 +75,23 @@ CREATE TABLE IF NOT EXISTS card_decks (
   deck_id TEXT NOT NULL REFERENCES decks(id) ON DELETE CASCADE,
   PRIMARY KEY (card_id, deck_id)
 );
+-- 从场景课收藏的句子，和单词卡一样按间隔重复复习
+CREATE TABLE IF NOT EXISTS saved_phrases (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  scene_id TEXT NOT NULL,
+  en TEXT NOT NULL,
+  zh TEXT NOT NULL,
+  note TEXT NOT NULL DEFAULT '',
+  stage INTEGER NOT NULL DEFAULT 0,
+  next_review_at INTEGER NOT NULL,
+  last_reviewed_at INTEGER,
+  correct INTEGER NOT NULL DEFAULT 0,
+  wrong INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  UNIQUE (user_id, scene_id, en)
+);
+CREATE INDEX IF NOT EXISTS phrases_user_due ON saved_phrases(user_id, next_review_at);
 -- 按 IP、按天计数（新建账号、调用识别模型），防止换账号刷免费次数
 CREATE TABLE IF NOT EXISTS ip_usage (
   ip TEXT NOT NULL,

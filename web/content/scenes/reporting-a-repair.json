@@ -1,0 +1,42 @@
+{
+  "id": "reporting-a-repair",
+  "title": "找房东报修",
+  "titleEn": "Reporting a repair to your landlord",
+  "category": "居家",
+  "icon": "🔧",
+  "summary": "水管漏水、暖气不热，打电话说清楚问题、约好上门时间。",
+  "roles": { "A": { "en": "Landlord", "zh": "房东" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "B", "en": "Hi, this is Wang from apartment 4B.", "zh": "你好，我是 4B 的小王。" },
+    { "role": "A", "en": "Hi! What's going on?", "zh": "你好！怎么了？" },
+    { "role": "B", "en": "The kitchen sink is leaking. There's water all over the cabinet under it.", "zh": "厨房水槽漏水，下面柜子里全是水。" },
+    { "role": "A", "en": "Oh no. When did it start?", "zh": "哎呀。什么时候开始的？" },
+    { "role": "B", "en": "I noticed it this morning. I turned off the water under the sink for now.", "zh": "今天早上发现的。我先把水槽下面的水阀关了。" },
+    { "role": "A", "en": "Good call. I'll send a plumber over. Are you free tomorrow afternoon?", "zh": "做得对。我派水管工过去，你明天下午有空吗？" },
+    { "role": "B", "en": "I work until five. Could they come after that?", "zh": "我上班到五点，能五点以后来吗？" },
+    { "role": "A", "en": "Let me check with him and get back to you.", "zh": "我问问他再回复你。" },
+    { "role": "B", "en": "Thanks. Also, the heater in the bedroom isn't working either.", "zh": "谢谢。另外卧室的暖气也坏了。" },
+    { "role": "A", "en": "Okay, I'll have him take a look at that too.", "zh": "好，让他顺便看看。" }
+  ],
+  "phrases": [
+    { "en": "This is Wang from apartment 4B.", "zh": "我是 4B 的小王。", "note": "打电话自报家门用 This is...，不说 I am..." },
+    { "en": "The kitchen sink is leaking.", "zh": "厨房水槽漏水。" },
+    { "en": "The heater isn't working.", "zh": "暖气坏了。", "note": "东西坏了最常用 isn't working / is broken" },
+    { "en": "The toilet is clogged.", "zh": "马桶堵了。" },
+    { "en": "Could someone come take a look?", "zh": "能派人来看看吗？" },
+    { "en": "I'm free after five.", "zh": "我五点以后有空。" },
+    { "en": "Let me get back to you.", "zh": "我晚点回复你。" }
+  ],
+  "words": [
+    { "en": "landlord", "zh": "房东" },
+    { "en": "plumber", "zh": "水管工" },
+    { "en": "leak", "zh": "漏（水）" },
+    { "en": "clogged", "zh": "堵住的" },
+    { "en": "maintenance", "zh": "（物业）维修" },
+    { "en": "lease", "zh": "租约" }
+  ],
+  "tips": [
+    "plumber 的 b 不发音，读作 /ˈplʌmər/。",
+    "公寓楼一般有 maintenance request（维修申请），很多可以在线提交，书面记录对退押金也有帮助。"
+  ]
+}

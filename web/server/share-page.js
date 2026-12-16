@@ -1,7 +1,13 @@
 // 公开分享页：服务端直接渲染 HTML，方便微信、搜索引擎抓取标题和预览图
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function layout({ title, description, image, url, body }) {
+// 和单页应用一样的底部导航（服务端渲染的页面用）
+function tabbar(active) {
+  const tabs = [['/#/', 'home', '🏠', '首页'], ['/scenes', 'scenes', '💬', '场景'], ['/#/decks', 'decks', '🗂️', '卡包'], ['/#/review', 'review', '🔁', '复习'], ['/#/me', 'me', '👤', '我的']];
+  return `<nav class="tabbar" aria-label="主导航">${tabs.map(([href, key, icon, text]) => `<a href="${href}"${key === active ? ' class="on"' : ''}><span aria-hidden="true">${icon}</span>${text}</a>`).join('')}</nav>`;
+}
+
+function layout({ title, description, image, url, body, nav, scripts = ['/share.js'], type = 'article' }) {
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -9,7 +15,7 @@ function layout({ title, description, image, url, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
@@ -18,8 +24,10 @@ ${url ? `<meta property="og:url" content="${esc(url)}">` : ''}
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<main class="container share-page">${body}</main>
-<script src="/share.js" defer></script>
+<main class="container${nav ? '' : ' share-page'}">${body}</main>
+${nav ? tabbar(nav) : ''}
+<div id="toast" class="toast" role="status" hidden></div>
+${scripts.map((src) => `<script src="${src}" ${src.endsWith('.mjs') ? 'type="module"' : 'defer'}></script>`).join('\n')}
 </body>
 </html>`;
 }
@@ -80,12 +88,12 @@ function renderSharePage(card, origin) {
   });
 }
 
-function renderNotFound() {
+function renderNotFound(message = '这张卡片不存在，或者主人已经取消了分享') {
   return layout({
-    title: '卡片不存在 · 随手拍英语',
-    description: '这张卡片不存在或没有公开',
-    body: `<section class="card empty"><p>这张卡片不存在，或者主人已经取消了分享</p><a class="btn btn-primary" href="/">去首页看看</a></section>`
+    title: '页面不存在 · 随手拍英语',
+    description: message,
+    body: `<section class="card empty"><p>${esc(message)}</p><a class="btn btn-primary" href="/">去首页看看</a></section>`
   });
 }
 
-module.exports = { renderSharePage, renderNotFound, esc };
+module.exports = { renderSharePage, renderNotFound, esc, layout };

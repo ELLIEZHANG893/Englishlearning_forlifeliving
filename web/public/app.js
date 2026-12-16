@@ -89,9 +89,15 @@ async function recognizeFile(file) {
 
 async function home() {
   setTitle('', 'home');
-  const p = await pget('/api/profile');
+  const [p, sc] = await Promise.all([pget('/api/profile'), pget('/api/scenes').catch(() => ({ list: [] }))]);
   state.voice = p.voice || state.voice;
   const s = p.stats;
+  const sceneStrip = sc.list.length ? `
+    <div class="row between"><h2 class="section-title">生活场景，开口就会说</h2><a class="link" href="/scenes" style="font-size:14px">全部 ${sc.list.length} 个 ›</a></div>
+    <div class="scene-strip">${sc.list.slice(0, 8).map((x) => `
+      <a class="card" href="/scenes/${esc(x.id)}"><div class="scene-icon">${esc(x.icon)}</div><div class="scene-title">${esc(x.title)}</div><div class="muted">${x.phraseCount} 个必会句</div></a>`).join('')}
+    </div>` : '';
+  const hasStudy = p.loggedIn && (s.cardCount || s.phraseCount);
   const quota = p.quota;
   const recent = p.recent.map((c) => `
     <a class="recent-item" href="#/word/${esc(c.cardId)}">
@@ -111,17 +117,19 @@ async function home() {
         ? `今日剩余 <span class="num">${quota.freeLeft}</span> 次${quota.points > 0 ? ` · 点数 <span class="num">${quota.points}</span>` : ''}`
         : '今日免费次数已用完，明天再来吧'}</div>
     </section>
-    ${p.loggedIn && s.cardCount ? `
+    ${hasStudy ? `
     <section class="card">
       <a class="stats" href="#/decks">
-        <div><div class="stat-num">${s.cardCount}</div><div class="muted">已收集</div></div>
+        <div><div class="stat-num">${s.cardCount}</div><div class="muted">单词</div></div>
+        <div><div class="stat-num">${s.phraseCount}</div><div class="muted">句子</div></div>
         <div><div class="stat-num">${s.masteredCount}</div><div class="muted">已掌握</div></div>
         <div><div class="stat-num">${s.streak}</div><div class="muted">连续天数</div></div>
       </a>
-      ${s.dueCount ? `<a class="btn btn-primary btn-block" href="#/review">复习今天的 ${s.dueCount} 个词</a>` : '<p class="muted center" style="margin-top:10px">今天的复习都完成啦</p>'}
+      ${s.dueCount ? `<a class="btn btn-primary btn-block" href="#/review">复习今天的 ${s.dueCount} 项</a>` : '<p class="muted center" style="margin-top:10px">今天的复习都完成啦</p>'}
     </section>
-    <h2 class="section-title">最近学过</h2>
-    <div class="recent">${recent}</div>` : `
+    ${sceneStrip}
+    ${recent ? `<h2 class="section-title">最近拍过</h2><div class="recent">${recent}</div>` : ''}` : `
+    ${sceneStrip}
     <section class="card how">
       <div class="how-item"><span class="how-icon">📷</span><div><b>拍一下</b><span class="muted">锅碗瓢盆、米面粮油，看到不会说的就拍</span></div></div>
       <div class="how-item"><span class="how-icon">🗣️</span><div><b>马上会说</b><span class="muted">发音、生活例句、常用搭配、易混词、英美差异</span></div></div>
@@ -400,7 +408,8 @@ async function decks() {
         <div class="deck-icon">${ICONS[dk.name] || '📦'}</div>
         <div class="deck-name">${esc(dk.name)}</div>
         <div class="muted">${dk.count} 个词${dk.due ? `<span class="due"> · ${dk.due} 待复习</span>` : ''}</div>
-      </a>`).join('')}</div>` : `<div class="empty"><p>卡包还是空的</p><a class="btn btn-ghost" href="#/">去拍第一个</a></div>`}
+      </a>`).join('')}</div>` : `<div class="empty"><p>还没有拍过单词</p><a class="btn btn-ghost" href="#/">去拍第一个</a></div>`}
+    <a class="card row between" href="#/phrases"><span>💬 收藏的句子</span><span class="muted">场景课里收藏的 ›</span></a>
     <div class="row between"><h2 class="section-title">我的卡包</h2><button class="link" data-act="newDeck">＋ 新建</button></div>
     ${r.custom.map((dk) => `<a class="card row between" href="#/deck${qs({ deckId: dk.deckId, name: dk.name })}"><span>${esc(dk.name)}</span><span class="muted">${dk.count} 个词 ›</span></a>`).join('')
       || '<p class="muted">可以把卡片放进自己建的卡包，比如"出国前要会的"</p>'}
@@ -459,11 +468,48 @@ async function deck(query) {
   await load(true);
 }
 
+// ---------- 收藏的句子 ----------
+
+async function phrases() {
+  setTitle('收藏的句子', 'decks');
+  const r = await pget('/api/phrases');
+  const draw = () => {
+    const due = r.list.filter((x) => x.review.due).length;
+    render(`
+      <h1 style="font-size:20px;margin-bottom:10px">💬 收藏的句子</h1>
+      ${r.list.length ? r.list.map((x) => `
+        <div class="card phrase" style="padding:12px 16px">
+          <div class="phrase-main">
+            <button class="ex-en" data-act="say" data-text="${esc(x.en)}" style="text-align:left">${esc(x.en)} <span class="speaker-sm" aria-hidden="true">🔊</span></button>
+            <span class="muted" style="display:block">${esc(x.zh)}</span>
+            <a class="muted" style="font-size:12px" href="/scenes/${esc(x.sceneId)}">${esc(x.sceneIcon)} ${esc(x.sceneTitle)}</a>
+            ${x.review.mastered ? ' <span class="mastered">已掌握</span>' : x.review.due ? ' <span class="tag">待复习</span>' : ''}
+          </div>
+          <button class="star on" data-act="del" data-id="${esc(x.phraseId)}" aria-label="取消收藏">★</button>
+        </div>`).join('')
+        : '<div class="empty"><p>还没有收藏句子</p><p class="muted">在场景课里点 ☆ 就能收藏</p></div>'}
+      ${due ? `<a class="btn btn-primary btn-block" href="#/review?kind=phrases">复习 ${due} 句</a>` : ''}
+      <a class="btn btn-ghost btn-block" href="/scenes">去场景课</a>`);
+  };
+  handlers = {
+    say: (el) => speak(el.dataset.text, state.voice),
+    del: async (el) => {
+      try {
+        await api('DELETE', `/api/phrases/${encodeURIComponent(el.dataset.id)}`);
+        r.list = r.list.filter((x) => x.phraseId !== el.dataset.id);
+        draw();
+        toast('已取消收藏');
+      } catch (e) { toast(e.message); }
+    }
+  };
+  draw();
+}
+
 // ---------- 复习 ----------
 
 async function review(query) {
-  const filter = { mode: query.get('mode') || '', name: query.get('name') || '', deckId: query.get('deckId') || '' };
-  setTitle(filter.name ? `复习 · ${filter.name}` : '复习', 'review');
+  const filter = { mode: query.get('mode') || '', name: query.get('name') || '', deckId: query.get('deckId') || '', kind: query.get('kind') || '' };
+  setTitle(filter.name ? `复习 · ${filter.name}` : filter.kind === 'phrases' ? '复习 · 句子' : '复习', 'review');
   const r = await pget(`/api/review${qs(filter)}`);
   state.voice = r.voice || state.voice;
   const queue = r.questions.slice();
@@ -475,7 +521,8 @@ async function review(query) {
   let picked = -1;
 
   if (!total) {
-    render(`<div class="empty"><div class="big">🎉</div><p>现在没有要复习的词</p><p class="muted">新拍的词第二天开始复习</p><a class="btn btn-ghost btn-block" href="#/">再去拍几个</a></div>`);
+    render(`<div class="empty"><div class="big">🎉</div><p>现在没有要复习的内容</p><p class="muted">新拍的词、新收藏的句子第二天开始复习</p>
+      <a class="btn btn-ghost btn-block" href="#/">再去拍几个</a><a class="btn btn-plain btn-block" href="/scenes">去学场景课</a></div>`);
     handlers = {};
     return;
   }
@@ -487,7 +534,16 @@ async function review(query) {
   const draw = () => {
     const x = q();
     let body = '';
-    if (x.type === 'recall') {
+    if (x.type === 'phrase') {
+      body = `<section class="card center">
+          <p class="muted">${x.retry ? '再看一遍' : `${esc(x.sceneTitle)} · 这句英文怎么说？`}</p>
+          <div class="phrase-q">${esc(x.zh)}</div>
+          ${revealed ? `<button class="answer" data-act="say"><div class="ex-en" style="font-size:20px;font-weight:600;margin-top:10px">${esc(x.en)} <span class="speaker">🔊</span></div>${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}</button>` : '<p class="muted" style="margin-top:8px">先自己说出来，再看答案</p>'}
+        </section>
+        ${!revealed ? '<button class="btn btn-primary btn-block" data-act="reveal">看答案</button>'
+          : x.retry ? '<button class="btn btn-primary btn-block" data-act="rate" data-g="again">下一个</button>'
+            : `<div class="rates"><button class="rate rate-again" data-act="rate" data-g="again">忘了</button><button class="rate rate-hard" data-act="rate" data-g="hard">模糊</button><button class="rate rate-good" data-act="rate" data-g="good">记得</button></div>`}`;
+    } else if (x.type === 'recall') {
       body = `<section class="card center">
           <p class="muted">${x.retry ? '再看一遍' : '看图，这个英文怎么说？'}</p>
           <img class="q-photo" src="${esc(x.photoUrl)}" alt="">
@@ -528,16 +584,16 @@ async function review(query) {
     const x = q();
     if (!x.retry) {
       // 每个词只按第一次的结果排期；答错的词本轮末尾再看一遍，不重复计分
-      post('/api/review', { cardId: x.cardId, grade }).catch((e) => toast(e.message));
+      post('/api/review', x.type === 'phrase' ? { phraseId: x.phraseId, grade } : { cardId: x.cardId, grade }).catch((e) => toast(e.message));
       stats.reviewed++;
       if (grade !== 'again') stats.remembered++;
       finished++;
-      if (grade === 'again') queue.push(Object.assign({}, x, { type: 'recall', retry: true }));
+      if (grade === 'again') queue.push(Object.assign({}, x, { type: x.type === 'phrase' ? 'phrase' : 'recall', retry: true }));
     }
     if (pos + 1 < queue.length) return show(pos + 1);
     render(`<div class="empty"><div class="big">👏</div><h2>复习完成</h2>
-      <p class="muted">复习了 ${stats.reviewed} 个词，记得 ${stats.remembered} 个</p>
-      <p class="muted">忘了的词明天会再出现</p>
+      <p class="muted">复习了 ${stats.reviewed} 项，记得 ${stats.remembered} 项</p>
+      <p class="muted">忘了的明天会再出现</p>
       <a class="btn btn-ghost btn-block" href="#/">回首页</a></div>`);
     handlers = {};
   };
@@ -570,7 +626,8 @@ async function me() {
       ${p.loggedIn ? `
       <section class="card">
         <div class="stats">
-          <div><div class="stat-num">${p.stats.cardCount}</div><div class="muted">已收集</div></div>
+          <div><div class="stat-num">${p.stats.cardCount}</div><div class="muted">单词</div></div>
+          <div><div class="stat-num">${p.stats.phraseCount}</div><div class="muted">句子</div></div>
           <div><div class="stat-num">${p.stats.masteredCount}</div><div class="muted">已掌握</div></div>
           <div><div class="stat-num">${p.stats.streak}</div><div class="muted">连续天数</div></div>
         </div>
@@ -644,6 +701,7 @@ const routes = [
   [/^\/decks$/, () => decks()],
   [/^\/deck$/, (m, query) => deck(query)],
   [/^\/review$/, (m, query) => review(query)],
+  [/^\/phrases$/, () => phrases()],
   [/^\/me$/, () => me()]
 ];
 

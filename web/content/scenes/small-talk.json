@@ -1,0 +1,42 @@
+{
+  "id": "small-talk",
+  "title": "寒暄闲聊",
+  "titleEn": "Making small talk",
+  "category": "社交",
+  "icon": "💬",
+  "summary": "排队、等电梯、聚会上和人聊几句天气和周末，不冷场。",
+  "roles": { "A": { "en": "Coworker", "zh": "同事" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "A", "en": "Hey! How's it going?", "zh": "嘿！最近怎么样？" },
+    { "role": "B", "en": "Pretty good, thanks. How about you?", "zh": "挺好的，谢谢。你呢？" },
+    { "role": "A", "en": "Not bad. Can you believe this weather? It's so nice out.", "zh": "还行。今天天气也太好了吧？外面好舒服。" },
+    { "role": "B", "en": "I know, right? Finally some sunshine.", "zh": "就是！终于出太阳了。" },
+    { "role": "A", "en": "Any plans for the weekend?", "zh": "周末有什么安排吗？" },
+    { "role": "B", "en": "Nothing special. I might go hiking if the weather holds up. What about you?", "zh": "没什么特别的。天气一直好的话可能去爬山。你呢？" },
+    { "role": "A", "en": "My sister's visiting, so I'll probably show her around the city.", "zh": "我妹妹要来，大概会带她在城里逛逛。" },
+    { "role": "B", "en": "That sounds fun. Is it her first time here?", "zh": "听起来不错。她是第一次来吗？" },
+    { "role": "A", "en": "Yeah, she's super excited.", "zh": "对，她超兴奋的。" },
+    { "role": "B", "en": "Well, have a great time. Catch you later!", "zh": "那玩得开心。回头聊！" }
+  ],
+  "phrases": [
+    { "en": "How's it going?", "zh": "最近怎么样？", "note": "比 How are you? 更口语，回 Pretty good / Not bad 就行" },
+    { "en": "How about you?", "zh": "你呢？" },
+    { "en": "It's so nice out.", "zh": "外面天气真好。" },
+    { "en": "I know, right?", "zh": "就是说啊！", "note": "表示强烈同意" },
+    { "en": "Any plans for the weekend?", "zh": "周末有什么安排？" },
+    { "en": "That sounds fun.", "zh": "听起来不错。" },
+    { "en": "Catch you later!", "zh": "回头聊！" }
+  ],
+  "words": [
+    { "en": "small talk", "zh": "寒暄，闲聊" },
+    { "en": "weekend", "zh": "周末" },
+    { "en": "hiking", "zh": "徒步，爬山" },
+    { "en": "show someone around", "zh": "带某人参观" },
+    { "en": "hold up", "zh": "（天气）保持不变" },
+    { "en": "coworker", "zh": "同事" }
+  ],
+  "tips": [
+    "How's it going? 不需要认真回答近况，它更像打招呼。",
+    "闲聊的诀窍是回答完再反问一句 How about you? / What about you?，对话就接下去了。"
+  ]
+}
