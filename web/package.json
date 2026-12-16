@@ -1,0 +1,14 @@
+{
+  "name": "suishoupai-english-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "随手拍英语 网页版：拍照识物学生活英语",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "AI_MOCK=true node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  }
+}

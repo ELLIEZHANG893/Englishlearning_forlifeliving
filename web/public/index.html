@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>随手拍英语 · 拍一下就知道英文怎么说</title>
+<meta name="description" content="看到不会说的东西，拍一下就知道英文叫什么、怎么用。生活场景例句、发音、搭配、易混词，自动收进单词卡包，按记忆曲线复习。">
+<meta name="theme-color" content="#FFF8F0">
+<meta property="og:title" content="随手拍英语">
+<meta property="og:description" content="拍一下生活里的东西，马上知道英文怎么说、怎么用">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">📷 随手拍英语</a>
+  <span id="top-title" class="top-title"></span>
+</header>
+<main id="view" class="container" aria-live="polite"></main>
+<nav class="tabbar" aria-label="主导航">
+  <a href="#/" data-tab="home"><span aria-hidden="true">🏠</span>首页</a>
+  <a href="#/decks" data-tab="decks"><span aria-hidden="true">🗂️</span>卡包</a>
+  <a href="#/review" data-tab="review"><span aria-hidden="true">🔁</span>复习</a>
+  <a href="#/me" data-tab="me"><span aria-hidden="true">👤</span>我的</a>
+</nav>
+<div id="toast" class="toast" role="status" hidden></div>
+<input id="file-camera" type="file" accept="image/*" capture="environment" hidden>
+<input id="file-album" type="file" accept="image/*" hidden>
+<noscript><p class="container">请开启浏览器的 JavaScript 后使用</p></noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
