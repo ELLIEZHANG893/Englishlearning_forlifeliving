@@ -1,0 +1,44 @@
+{
+  "id": "seeing-a-doctor",
+  "title": "看医生",
+  "titleEn": "Seeing a doctor",
+  "category": "看病",
+  "icon": "🩺",
+  "summary": "描述症状、持续多久、有没有过敏，让医生快速明白你哪里不舒服。",
+  "roles": { "A": { "en": "Doctor", "zh": "医生" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "A", "en": "Hi, what brings you in today?", "zh": "你好，今天哪里不舒服？" },
+    { "role": "B", "en": "I've had a sore throat and a fever for two days.", "zh": "我喉咙痛、发烧两天了。" },
+    { "role": "A", "en": "How high is your fever?", "zh": "烧到多少度？" },
+    { "role": "B", "en": "About 101 degrees last night.", "zh": "昨晚大概 101 华氏度。" },
+    { "role": "A", "en": "Any coughing or trouble breathing?", "zh": "咳嗽吗？呼吸困难吗？" },
+    { "role": "B", "en": "A little coughing, but I can breathe fine.", "zh": "有点咳，呼吸没问题。" },
+    { "role": "A", "en": "Are you allergic to any medications?", "zh": "你对什么药过敏吗？" },
+    { "role": "B", "en": "Yes, I'm allergic to penicillin.", "zh": "有，我对青霉素过敏。" },
+    { "role": "A", "en": "Okay, good to know. Let me take a look. Open wide and say \"ah.\"", "zh": "好的，知道了。我看看，张大嘴说“啊”。" },
+    { "role": "A", "en": "It looks like a throat infection. I'll prescribe something that's safe for you.", "zh": "看起来是咽喉感染。我给你开个你能用的药。" },
+    { "role": "B", "en": "How often should I take it?", "zh": "这个药一天吃几次？" },
+    { "role": "A", "en": "Twice a day with food, for seven days. Come back if you're not feeling better.", "zh": "一天两次，饭后吃，吃七天。没好转再来。" }
+  ],
+  "phrases": [
+    { "en": "I've had a fever for two days.", "zh": "我发烧两天了。", "note": "持续的症状用 I've had... for..." },
+    { "en": "I have a sore throat.", "zh": "我喉咙痛。" },
+    { "en": "It hurts when I swallow.", "zh": "吞咽的时候疼。" },
+    { "en": "I'm allergic to penicillin.", "zh": "我对青霉素过敏。" },
+    { "en": "I feel dizzy.", "zh": "我头晕。" },
+    { "en": "How often should I take it?", "zh": "这个药一天吃几次？" },
+    { "en": "I'd like to make an appointment.", "zh": "我想预约看病。" }
+  ],
+  "words": [
+    { "en": "symptom", "zh": "症状" },
+    { "en": "fever", "zh": "发烧" },
+    { "en": "prescription", "zh": "处方" },
+    { "en": "appointment", "zh": "预约" },
+    { "en": "insurance", "zh": "保险" },
+    { "en": "urgent care", "zh": "（美）急诊诊所，处理不太严重的急症" }
+  ],
+  "tips": [
+    "美国体温用华氏度：98.6°F 约等于 37°C，101°F 约等于 38.3°C。",
+    "What brings you in today? 是医生的固定开场，直接说症状就好。紧急情况打 911。"
+  ]
+}

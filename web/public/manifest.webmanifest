@@ -1,0 +1,10 @@
+{
+  "name": "随手拍英语",
+  "short_name": "随手拍英语",
+  "description": "拍一下生活里的东西，马上知道英文怎么说、怎么用",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#FFF8F0",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

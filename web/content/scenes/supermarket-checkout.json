@@ -1,0 +1,45 @@
+{
+  "id": "supermarket-checkout",
+  "title": "超市结账",
+  "titleEn": "Checking out at the supermarket",
+  "category": "购物",
+  "icon": "🛒",
+  "summary": "收银员问你要不要袋子、有没有会员卡、怎么付款，一次听懂、从容回答。",
+  "roles": { "A": { "en": "Cashier", "zh": "收银员" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "A", "en": "Hi there! Did you find everything okay?", "zh": "你好！要买的都找到了吗？" },
+    { "role": "B", "en": "Yes, thanks. Actually, where do you keep the oat milk?", "zh": "找到了，谢谢。对了，燕麦奶放在哪儿？" },
+    { "role": "A", "en": "It's in aisle 7, next to the regular milk.", "zh": "在 7 号通道，挨着普通牛奶。" },
+    { "role": "B", "en": "Got it, I'll grab it next time.", "zh": "好的，下次再拿吧。" },
+    { "role": "A", "en": "Do you have a rewards card with us?", "zh": "你有我们的会员卡吗？" },
+    { "role": "B", "en": "No, I don't.", "zh": "没有。" },
+    { "role": "A", "en": "No problem. Paper or plastic?", "zh": "没关系。要纸袋还是塑料袋？" },
+    { "role": "B", "en": "I brought my own bag, thanks.", "zh": "我自己带了袋子，谢谢。" },
+    { "role": "A", "en": "Great. Your total is $23.45.", "zh": "好的。一共 23.45 美元。" },
+    { "role": "B", "en": "Can I pay with Apple Pay?", "zh": "可以用 Apple Pay 吗？" },
+    { "role": "A", "en": "Sure, just tap your phone right here. Would you like your receipt?", "zh": "可以，手机在这儿碰一下就行。要小票吗？" },
+    { "role": "B", "en": "No, I'm good. Thanks!", "zh": "不用了，谢谢！" },
+    { "role": "A", "en": "Have a good one!", "zh": "祝你愉快！" }
+  ],
+  "phrases": [
+    { "en": "Where do you keep the oat milk?", "zh": "燕麦奶放在哪儿？", "note": "问店员东西在哪，用 where do you keep... 比 where is... 更地道" },
+    { "en": "Paper or plastic?", "zh": "要纸袋还是塑料袋？", "note": "收银员常用的省略问法" },
+    { "en": "I brought my own bag.", "zh": "我自己带了袋子。" },
+    { "en": "Can I pay with a card?", "zh": "可以刷卡吗？" },
+    { "en": "Do you take cash?", "zh": "收现金吗？", "note": "take 在这里是“接受”的意思" },
+    { "en": "No, I'm good.", "zh": "不用了。", "note": "礼貌拒绝的万能说法" },
+    { "en": "Have a good one!", "zh": "祝你愉快！", "note": "可以原样回一句 You too!" }
+  ],
+  "words": [
+    { "en": "aisle", "zh": "（货架间的）通道" },
+    { "en": "receipt", "zh": "小票，收据" },
+    { "en": "rewards card", "zh": "会员卡，积分卡" },
+    { "en": "checkout", "zh": "收银台" },
+    { "en": "self-checkout", "zh": "自助结账机" },
+    { "en": "coupon", "zh": "优惠券" }
+  ],
+  "tips": [
+    "Did you find everything okay? 是收银员的固定开场，一般回 Yes, thanks 就行；没找到的东西正好可以借机问。",
+    "receipt 的 p 不发音，读作 /rɪˈsiːt/。"
+  ]
+}

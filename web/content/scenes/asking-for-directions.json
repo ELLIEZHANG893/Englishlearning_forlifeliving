@@ -1,0 +1,42 @@
+{
+  "id": "asking-for-directions",
+  "title": "问路",
+  "titleEn": "Asking for directions",
+  "category": "出行",
+  "icon": "🧭",
+  "summary": "手机没电、地图看不懂的时候，开口问路并听懂对方怎么指。",
+  "roles": { "A": { "en": "Passerby", "zh": "路人" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "B", "en": "Excuse me, sorry to bother you. Is there a subway station near here?", "zh": "不好意思打扰一下，这附近有地铁站吗？" },
+    { "role": "A", "en": "Yeah, there's one on Main Street. It's about a ten-minute walk.", "zh": "有，在 Main Street 上，走路大概十分钟。" },
+    { "role": "B", "en": "Could you tell me how to get there?", "zh": "能告诉我怎么走吗？" },
+    { "role": "A", "en": "Sure. Go straight for two blocks, then turn left at the light.", "zh": "可以。直走两个路口，在红绿灯那儿左转。" },
+    { "role": "B", "en": "Two blocks, then left at the light.", "zh": "两个路口，然后红绿灯左转。" },
+    { "role": "A", "en": "Right. You'll see it on your right, across from the bank.", "zh": "对。站就在你右手边，银行对面。" },
+    { "role": "B", "en": "Is it easy to miss?", "zh": "容易错过吗？" },
+    { "role": "A", "en": "Not really. Look for the big green sign.", "zh": "不太会，找那个绿色的大牌子就行。" },
+    { "role": "B", "en": "Perfect. Thanks so much!", "zh": "太好了，非常感谢！" },
+    { "role": "A", "en": "No problem. Good luck!", "zh": "不客气，祝你顺利！" }
+  ],
+  "phrases": [
+    { "en": "Sorry to bother you.", "zh": "不好意思打扰一下。" },
+    { "en": "Is there a subway station near here?", "zh": "这附近有地铁站吗？" },
+    { "en": "Could you tell me how to get there?", "zh": "能告诉我怎么走吗？" },
+    { "en": "Go straight for two blocks.", "zh": "直走两个路口。", "note": "block 是两条街之间的一段，美国人常用来说距离" },
+    { "en": "Turn left at the light.", "zh": "在红绿灯那儿左转。" },
+    { "en": "It's across from the bank.", "zh": "在银行对面。", "note": "across from 对面；next to 旁边；behind 后面" },
+    { "en": "Is it within walking distance?", "zh": "走路能到吗？" }
+  ],
+  "words": [
+    { "en": "block", "zh": "街区，路口之间的一段路" },
+    { "en": "intersection", "zh": "十字路口" },
+    { "en": "crosswalk", "zh": "人行横道" },
+    { "en": "corner", "zh": "街角" },
+    { "en": "subway", "zh": "（美）地铁" },
+    { "en": "landmark", "zh": "地标" }
+  ],
+  "tips": [
+    "把对方说的路线复述一遍（Two blocks, then left at the light.），既确认没听错，对方也会更耐心地补充。",
+    "地铁美国叫 subway，英国叫 underground 或 the Tube。"
+  ]
+}

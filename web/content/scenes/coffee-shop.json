@@ -1,0 +1,43 @@
+{
+  "id": "coffee-shop",
+  "title": "咖啡店点单",
+  "titleEn": "At the coffee shop",
+  "category": "餐饮",
+  "icon": "☕",
+  "summary": "杯型、冰热、换奶、少糖，按自己的口味点一杯咖啡。",
+  "roles": { "A": { "en": "Barista", "zh": "咖啡师" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "A", "en": "Hi! What can I get started for you?", "zh": "你好！想喝点什么？" },
+    { "role": "B", "en": "Can I get a medium iced latte?", "zh": "要一杯中杯冰拿铁。" },
+    { "role": "A", "en": "Sure. What kind of milk would you like?", "zh": "好的。要什么奶？" },
+    { "role": "B", "en": "Oat milk, please. And could you make it less sweet?", "zh": "燕麦奶。能少甜一点吗？" },
+    { "role": "A", "en": "Our lattes aren't sweetened, so you're all set. Anything else?", "zh": "我们的拿铁本来就不加糖，没问题。还要别的吗？" },
+    { "role": "B", "en": "That's it, thanks.", "zh": "就这些，谢谢。" },
+    { "role": "A", "en": "For here or to go?", "zh": "在这儿喝还是带走？" },
+    { "role": "B", "en": "To go, please.", "zh": "带走。" },
+    { "role": "A", "en": "Can I get a name for the order?", "zh": "留个名字吧？" },
+    { "role": "B", "en": "It's Lin. L-I-N.", "zh": "Lin，L-I-N。" },
+    { "role": "A", "en": "Great, it'll be ready at the end of the counter.", "zh": "好的，做好了在吧台那头取。" }
+  ],
+  "phrases": [
+    { "en": "Can I get a medium iced latte?", "zh": "要一杯中杯冰拿铁。", "note": "点单的万能句式 Can I get...?" },
+    { "en": "Could you make it less sweet?", "zh": "能少甜一点吗？" },
+    { "en": "Oat milk, please.", "zh": "要燕麦奶。" },
+    { "en": "That's it, thanks.", "zh": "就这些，谢谢。" },
+    { "en": "For here or to go?", "zh": "堂食还是带走？" },
+    { "en": "Can I get a name for the order?", "zh": "留个名字吧？", "note": "店员问名字是为了做好后叫你" },
+    { "en": "Extra hot, please.", "zh": "要烫一点。" }
+  ],
+  "words": [
+    { "en": "barista", "zh": "咖啡师" },
+    { "en": "decaf", "zh": "低咖啡因的" },
+    { "en": "shot", "zh": "（一份）浓缩咖啡" },
+    { "en": "sleeve", "zh": "杯套" },
+    { "en": "lid", "zh": "杯盖" },
+    { "en": "refill", "zh": "续杯" }
+  ],
+  "tips": [
+    "想加浓说 Can I get an extra shot? 想换低因说 Can I make it decaf?",
+    "You're all set 是“都好了、搞定了”的意思，各种服务场景都会听到。"
+  ]
+}

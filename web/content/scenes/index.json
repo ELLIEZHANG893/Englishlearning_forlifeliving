@@ -1,0 +1,17 @@
+{
+  "categories": ["购物", "餐饮", "出行", "居家", "看病", "社交"],
+  "scenes": [
+    "supermarket-checkout",
+    "returning-an-item",
+    "ordering-at-a-restaurant",
+    "coffee-shop",
+    "asking-for-directions",
+    "taking-a-rideshare",
+    "airport-check-in",
+    "reporting-a-repair",
+    "meeting-the-neighbors",
+    "seeing-a-doctor",
+    "at-the-pharmacy",
+    "small-talk"
+  ]
+}

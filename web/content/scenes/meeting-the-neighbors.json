@@ -1,0 +1,42 @@
+{
+  "id": "meeting-the-neighbors",
+  "title": "认识新邻居",
+  "titleEn": "Meeting the neighbors",
+  "category": "居家",
+  "icon": "🏡",
+  "summary": "刚搬家，在走廊遇到邻居，自然地打招呼、做自我介绍。",
+  "roles": { "A": { "en": "Neighbor", "zh": "邻居" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "A", "en": "Hi! Did you just move in?", "zh": "你好！你是刚搬来的吗？" },
+    { "role": "B", "en": "Yes, last weekend. I'm Chen, in 3A.", "zh": "是的，上周末。我叫 Chen，住 3A。" },
+    { "role": "A", "en": "Nice to meet you, Chen. I'm Sarah. I live right across the hall.", "zh": "很高兴认识你，Chen。我是 Sarah，就住你对门。" },
+    { "role": "B", "en": "Nice to meet you too. How long have you lived here?", "zh": "我也很高兴认识你。你在这儿住多久了？" },
+    { "role": "A", "en": "About three years. It's a pretty quiet building.", "zh": "三年左右。这栋楼挺安静的。" },
+    { "role": "B", "en": "That's good to hear. Is there a good grocery store nearby?", "zh": "那太好了。附近有好的超市吗？" },
+    { "role": "A", "en": "There's one around the corner. It's small, but it has everything.", "zh": "拐角就有一家，不大但东西挺全。" },
+    { "role": "B", "en": "Great, thanks for the tip.", "zh": "太好了，谢谢告诉我。" },
+    { "role": "A", "en": "Anytime. Let me know if you need anything.", "zh": "不客气。需要什么跟我说。" },
+    { "role": "B", "en": "Thanks, I will. See you around!", "zh": "谢谢，好的。回头见！" }
+  ],
+  "phrases": [
+    { "en": "Did you just move in?", "zh": "你是刚搬来的吗？" },
+    { "en": "I live right across the hall.", "zh": "我就住你对门。" },
+    { "en": "How long have you lived here?", "zh": "你在这儿住多久了？" },
+    { "en": "It's around the corner.", "zh": "就在拐角那儿。", "note": "也常比喻“很近”" },
+    { "en": "Thanks for the tip.", "zh": "谢谢告诉我。", "note": "tip 在这里是“小建议、提示”" },
+    { "en": "Let me know if you need anything.", "zh": "需要什么跟我说。" },
+    { "en": "See you around!", "zh": "回头见！", "note": "不约定具体时间的“再见”" }
+  ],
+  "words": [
+    { "en": "neighbor", "zh": "邻居" },
+    { "en": "hallway", "zh": "走廊" },
+    { "en": "building manager", "zh": "楼管" },
+    { "en": "mailbox", "zh": "信箱" },
+    { "en": "laundry room", "zh": "洗衣房" },
+    { "en": "move in", "zh": "搬进来" }
+  ],
+  "tips": [
+    "对方说 Let me know if you need anything 多半是客套，回一句 Thanks, I will 就很得体。",
+    "美式拼写 neighbor，英式拼写 neighbour。"
+  ]
+}

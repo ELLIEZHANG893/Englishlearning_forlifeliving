@@ -1,0 +1,44 @@
+{
+  "id": "airport-check-in",
+  "title": "机场值机",
+  "titleEn": "Checking in at the airport",
+  "category": "出行",
+  "icon": "✈️",
+  "summary": "托运行李、选座位、问登机口，值机柜台前不慌。",
+  "roles": { "A": { "en": "Agent", "zh": "值机员" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "A", "en": "Good morning. Where are you flying to today?", "zh": "早上好。今天飞哪里？" },
+    { "role": "B", "en": "I'm flying to Chicago.", "zh": "去芝加哥。" },
+    { "role": "A", "en": "Can I see your passport, please?", "zh": "请出示护照。" },
+    { "role": "B", "en": "Here you go.", "zh": "给你。" },
+    { "role": "A", "en": "Are you checking any bags?", "zh": "有行李要托运吗？" },
+    { "role": "B", "en": "Just this one. And I have a carry-on.", "zh": "就这一个。另外还有一个随身行李。" },
+    { "role": "A", "en": "Please put it on the scale. Did you pack your bag yourself?", "zh": "请放到秤上。行李是你自己收拾的吗？" },
+    { "role": "B", "en": "Yes, I did. Could I get an aisle seat, if there's one available?", "zh": "是的。如果有的话，能给我一个靠过道的座位吗？" },
+    { "role": "A", "en": "Let me check. Yes, I've got 23C for you.", "zh": "我看一下。有，给你 23C。" },
+    { "role": "B", "en": "Great. Which gate do I go to?", "zh": "太好了。我去哪个登机口？" },
+    { "role": "A", "en": "Gate B12. Boarding starts at 9:40. Here's your boarding pass.", "zh": "B12 登机口，9:40 开始登机。这是你的登机牌。" },
+    { "role": "B", "en": "Thank you!", "zh": "谢谢！" }
+  ],
+  "phrases": [
+    { "en": "I'm flying to Chicago.", "zh": "我飞芝加哥。" },
+    { "en": "I'd like to check this bag.", "zh": "我要托运这个箱子。", "note": "check a bag 是托运；carry-on 是随身行李" },
+    { "en": "Could I get an aisle seat?", "zh": "能给我靠过道的座位吗？", "note": "靠窗是 window seat" },
+    { "en": "Which gate do I go to?", "zh": "我去哪个登机口？" },
+    { "en": "What time does boarding start?", "zh": "几点开始登机？" },
+    { "en": "Is the flight on time?", "zh": "航班准点吗？", "note": "延误是 delayed，取消是 canceled" },
+    { "en": "Here you go.", "zh": "给你。", "note": "递东西时最常用的一句" }
+  ],
+  "words": [
+    { "en": "boarding pass", "zh": "登机牌" },
+    { "en": "carry-on", "zh": "随身行李" },
+    { "en": "checked bag", "zh": "托运行李" },
+    { "en": "gate", "zh": "登机口" },
+    { "en": "layover", "zh": "转机停留" },
+    { "en": "overweight", "zh": "超重" }
+  ],
+  "tips": [
+    "Are you checking any bags? 里的 check 是“托运”，不是“检查”。",
+    "安检叫 security，过安检可以说 go through security。"
+  ]
+}

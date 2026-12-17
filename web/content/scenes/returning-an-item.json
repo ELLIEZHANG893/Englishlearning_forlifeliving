@@ -1,0 +1,41 @@
+{
+  "id": "returning-an-item",
+  "title": "退换货",
+  "titleEn": "Returning an item",
+  "category": "购物",
+  "icon": "🧾",
+  "summary": "衣服不合身、东西坏了，去柜台说清楚想退款还是换货。",
+  "roles": { "A": { "en": "Clerk", "zh": "店员" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "B", "en": "Hi, I'd like to return this jacket.", "zh": "你好，我想退这件外套。" },
+    { "role": "A", "en": "Sure. Was there something wrong with it?", "zh": "好的。是有什么问题吗？" },
+    { "role": "B", "en": "It's a little too tight in the shoulders.", "zh": "肩膀那里有点紧。" },
+    { "role": "A", "en": "Do you want to exchange it for a bigger size?", "zh": "要换大一号的吗？" },
+    { "role": "B", "en": "I already checked, and you're out of the large. So I'd just like a refund.", "zh": "我看过了，大号没货了，所以我还是退款吧。" },
+    { "role": "A", "en": "Okay. Do you have the receipt?", "zh": "好的。小票带了吗？" },
+    { "role": "B", "en": "Yes, here it is. I paid with my credit card.", "zh": "带了，给你。我是用信用卡付的。" },
+    { "role": "A", "en": "Then the refund will go back to the same card. It may take 3 to 5 business days.", "zh": "那钱会退回原来那张卡，可能要 3 到 5 个工作日。" },
+    { "role": "B", "en": "That's fine. Thanks for your help.", "zh": "没问题，谢谢。" }
+  ],
+  "phrases": [
+    { "en": "I'd like to return this.", "zh": "我想退这个。" },
+    { "en": "Can I exchange this for a different size?", "zh": "可以换个尺码吗？" },
+    { "en": "It doesn't fit.", "zh": "不合身。", "note": "fit 说尺寸合不合适；suit 说颜色款式配不配你" },
+    { "en": "It's a little too tight.", "zh": "有点紧。", "note": "反义词 loose 松" },
+    { "en": "You're out of the large.", "zh": "大号没货了。", "note": "be out of... 某样东西卖完了、用完了" },
+    { "en": "I'd just like a refund.", "zh": "我还是退款吧。" },
+    { "en": "What's your return policy?", "zh": "你们的退货规定是怎样的？" }
+  ],
+  "words": [
+    { "en": "refund", "zh": "退款" },
+    { "en": "exchange", "zh": "换货" },
+    { "en": "store credit", "zh": "店内消费额度（不退现金）" },
+    { "en": "business day", "zh": "工作日" },
+    { "en": "defective", "zh": "有瑕疵的，坏的" },
+    { "en": "fitting room", "zh": "试衣间" }
+  ],
+  "tips": [
+    "很多店只给 store credit 不退现金，付款前可以先问一句 What's your return policy?",
+    "试衣间美国常说 fitting room，也有人说 dressing room。"
+  ]
+}

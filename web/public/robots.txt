@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /$
+Allow: /scenes
+Allow: /s/
+Disallow: /api/
+Disallow: /photos/

@@ -1,0 +1,43 @@
+{
+  "id": "at-the-pharmacy",
+  "title": "药店买药",
+  "titleEn": "At the pharmacy",
+  "category": "看病",
+  "icon": "💊",
+  "summary": "取处方药、买感冒药，问清楚怎么吃、有什么副作用。",
+  "roles": { "A": { "en": "Pharmacist", "zh": "药剂师" }, "B": { "en": "You", "zh": "你" } },
+  "dialogue": [
+    { "role": "B", "en": "Hi, I'm here to pick up a prescription.", "zh": "你好，我来取处方药。" },
+    { "role": "A", "en": "Sure. What's your last name and date of birth?", "zh": "好的。你的姓和出生日期是？" },
+    { "role": "B", "en": "Liu, L-I-U. March 3rd, 1990.", "zh": "Liu，L-I-U。1990 年 3 月 3 日。" },
+    { "role": "A", "en": "Got it. Here you are. Do you have any questions about this medication?", "zh": "找到了，给你。关于这个药有什么问题吗？" },
+    { "role": "B", "en": "Should I take it before or after meals?", "zh": "饭前吃还是饭后吃？" },
+    { "role": "A", "en": "After meals is best. It might make you a little drowsy, so don't drive after taking it.", "zh": "饭后吃最好。可能会让人有点困，吃完别开车。" },
+    { "role": "B", "en": "Good to know. Also, do you have anything for a stuffy nose?", "zh": "明白了。另外，有治鼻塞的药吗？" },
+    { "role": "A", "en": "There's a nasal spray in aisle 3.", "zh": "3 号通道有鼻喷剂。" },
+    { "role": "B", "en": "Is it okay to take with my prescription?", "zh": "和我的处方药能一起用吗？" },
+    { "role": "A", "en": "Yes, that's fine.", "zh": "可以的。" },
+    { "role": "B", "en": "Great, thank you so much.", "zh": "太好了，非常感谢。" }
+  ],
+  "phrases": [
+    { "en": "I'm here to pick up a prescription.", "zh": "我来取处方药。" },
+    { "en": "Should I take it before or after meals?", "zh": "饭前吃还是饭后吃？" },
+    { "en": "Are there any side effects?", "zh": "有什么副作用吗？" },
+    { "en": "Do you have anything for a stuffy nose?", "zh": "有治鼻塞的药吗？", "note": "买药万能句式 Do you have anything for...?" },
+    { "en": "Is it okay to take with this?", "zh": "和这个药能一起吃吗？" },
+    { "en": "It might make you drowsy.", "zh": "可能会犯困。", "note": "药盒上常见 May cause drowsiness" },
+    { "en": "I have a runny nose.", "zh": "我流鼻涕。" }
+  ],
+  "words": [
+    { "en": "pharmacy", "zh": "药房" },
+    { "en": "over-the-counter", "zh": "非处方的" },
+    { "en": "dosage", "zh": "剂量" },
+    { "en": "side effect", "zh": "副作用" },
+    { "en": "painkiller", "zh": "止痛药" },
+    { "en": "cough drops", "zh": "润喉糖" }
+  ],
+  "tips": [
+    "非处方药叫 over-the-counter medicine，常缩写成 OTC，直接在货架上拿。",
+    "取药时报名字和生日是核对身份的标准流程，不是隐私冒犯。"
+  ]
+}
