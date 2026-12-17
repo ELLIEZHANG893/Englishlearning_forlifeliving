@@ -89,12 +89,13 @@ async function recognizeFile(file) {
 
 async function home() {
   setTitle('', 'home');
-  const [p, sc] = await Promise.all([pget('/api/profile'), pget('/api/scenes').catch(() => ({ list: [] }))]);
+  const [p, sc, ex] = await Promise.all([pget('/api/profile'), pget('/api/scenes').catch(() => ({ list: [] })), pget('/api/explore').catch(() => ({ list: [] }))]);
   state.voice = p.voice || state.voice;
   const s = p.stats;
   const sceneStrip = sc.list.length ? `
     <div class="row between"><h2 class="section-title">生活场景，开口就会说</h2><a class="link" href="/scenes" style="font-size:14px">全部 ${sc.list.length} 个 ›</a></div>
-    <div class="scene-strip">${sc.list.slice(0, 8).map((x) => `
+    <div class="scene-strip">${ex.list.map((x) => `
+      <a class="card explore-card" href="/explore/${esc(x.id)}"><div class="scene-icon">${esc(x.icon)}</div><div class="scene-title">${esc(x.title)} <span class="tag">可探索</span></div><div class="muted">点图学 ${x.wordCount} 个词</div></a>`).join('')}${sc.list.slice(0, 8).map((x) => `
       <a class="card" href="/scenes/${esc(x.id)}"><div class="scene-icon">${esc(x.icon)}</div><div class="scene-title">${esc(x.title)}</div><div class="muted">${x.phraseCount} 个必会句</div></a>`).join('')}
     </div>` : '';
   const hasStudy = p.loggedIn && (s.cardCount || s.phraseCount);
@@ -482,7 +483,7 @@ async function phrases() {
           <div class="phrase-main">
             <button class="ex-en" data-act="say" data-text="${esc(x.en)}" style="text-align:left">${esc(x.en)} <span class="speaker-sm" aria-hidden="true">🔊</span></button>
             <span class="muted" style="display:block">${esc(x.zh)}</span>
-            <a class="muted" style="font-size:12px" href="/scenes/${esc(x.sceneId)}">${esc(x.sceneIcon)} ${esc(x.sceneTitle)}</a>
+            <a class="muted" style="font-size:12px" href="${esc(x.sceneUrl)}">${esc(x.sceneIcon)} ${esc(x.sceneTitle)}</a>
             ${x.review.mastered ? ' <span class="mastered">已掌握</span>' : x.review.due ? ' <span class="tag">待复习</span>' : ''}
           </div>
           <button class="star on" data-act="del" data-id="${esc(x.phraseId)}" aria-label="取消收藏">★</button>

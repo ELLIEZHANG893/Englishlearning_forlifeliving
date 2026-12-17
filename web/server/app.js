@@ -6,6 +6,7 @@ const { AppError } = require('./api');
 const { MAX_IMAGE_BYTES, MIME } = require('./photos');
 const { renderSharePage, renderNotFound } = require('./share-page');
 const { renderSceneList, renderScene, renderSitemap } = require('./scene-pages');
+const { renderExplore } = require('./explore-page');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const COOKIE = 'sid';
@@ -81,7 +82,7 @@ function send(res, status, body, headers = {}) {
   res.end(data);
 }
 
-function createApp({ api, photos, scenes, options = {} }) {
+function createApp({ api, photos, scenes, places, options = {} }) {
   const trustProxy = !!options.trustProxy;
   const publicUrl = (options.publicUrl || '').replace(/\/+$/, '');
 
@@ -128,6 +129,10 @@ function createApp({ api, photos, scenes, options = {} }) {
     ['GET', /^\/api\/scenes\/([\w-]+)\/saved$/, (c) => api.getSavedInScene(c.userId, { sceneId: c.params[0] })],
     ['POST', /^\/api\/scenes\/([\w-]+)\/phrases$/, async (c) => api.savePhrases(c.userId, Object.assign(await readJson(c.req), { sceneId: c.params[0] })), 'create'],
     ['DELETE', /^\/api\/scenes\/([\w-]+)\/phrases\/(\d+)$/, (c) => api.unsavePhrase(c.userId, { sceneId: c.params[0], index: c.params[1] }), true],
+    ['GET', /^\/api\/explore$/, () => ({ list: places.summaries() })],
+    ['GET', /^\/api\/explore\/([\w-]+)\/saved$/, (c) => api.getSavedInPlace(c.userId, { placeId: c.params[0] })],
+    ['POST', /^\/api\/explore\/([\w-]+)\/words$/, async (c) => api.saveWord(c.userId, Object.assign(await readJson(c.req), { placeId: c.params[0] })), 'create'],
+    ['DELETE', /^\/api\/explore\/([\w-]+)\/words\/([\w-]+)\/([\w-]+)$/, (c) => api.unsaveWord(c.userId, { placeId: c.params[0], view: c.params[1], hotspot: c.params[2] }), true],
     ['GET', /^\/api\/phrases$/, (c) => api.listPhrases(c.userId), true],
     ['DELETE', /^\/api\/phrases\/([\w-]+)$/, (c) => api.deletePhrase(c.userId, { phraseId: c.params[0] }), true],
     ['GET', /^\/api\/review$/, (c) => api.getReviewSession(c.userId, Object.fromEntries(c.query)), true],
@@ -214,13 +219,18 @@ function createApp({ api, photos, scenes, options = {} }) {
     if (m) return servePhoto(req, res, m[1]);
     m = p.match(/^\/s\/([\w-]+)$/);
     if (m) return serveShare(req, res, m[1]);
-    if (p === '/scenes' || p === '/scenes/') return sendHtml(res, 200, renderSceneList(scenes, origin(req)));
+    if (p === '/scenes' || p === '/scenes/') return sendHtml(res, 200, renderSceneList(scenes, origin(req), places));
+    m = p.match(/^\/explore\/([\w-]+)$/);
+    if (m) {
+      const place = places.get(m[1]);
+      return place ? sendHtml(res, 200, renderExplore(place, scenes, origin(req))) : sendHtml(res, 404, renderNotFound('这个场景不存在'));
+    }
     m = p.match(/^\/scenes\/([\w-]+)$/);
     if (m) {
       const scene = scenes.get(m[1]);
       return scene ? sendHtml(res, 200, renderScene(scene, scenes, origin(req))) : sendHtml(res, 404, renderNotFound('这节场景课不存在'));
     }
-    if (p === '/sitemap.xml') return send(res, 200, renderSitemap(scenes, origin(req)), { 'Content-Type': 'application/xml; charset=utf-8' });
+    if (p === '/sitemap.xml') return send(res, 200, renderSitemap(scenes, origin(req), places), { 'Content-Type': 'application/xml; charset=utf-8' });
     return serveStatic(req, res, p);
   });
 }

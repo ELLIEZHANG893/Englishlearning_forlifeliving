@@ -9,7 +9,7 @@ function sceneCard(s) {
   </a>`;
 }
 
-function renderSceneList(scenes, origin) {
+function renderSceneList(scenes, origin, places) {
   const groups = scenes.categories
     .map((c) => ({ c, items: scenes.list.filter((s) => s.category === c) }))
     .filter((g) => g.items.length);
@@ -18,6 +18,12 @@ function renderSceneList(scenes, origin) {
       <h1>生活场景英语</h1>
       <p class="muted">超市结账、餐厅点餐、看医生……每个场景一段真实对话，挑出最常用的句子，点一下就能听。收藏的句子会按记忆曲线安排复习。</p>
     </section>
+    ${places && places.list.length ? `<h2 class="section-title">走进场景，点一点</h2>${places.list.map((p) => `
+      <a class="card scene-card explore-card" href="/explore/${esc(p.id)}">
+        <span class="scene-icon" aria-hidden="true">${esc(p.icon)}</span>
+        <span class="grow"><span class="scene-title">${esc(p.title)} <span class="tag">可探索</span></span><span class="muted scene-en">${esc(p.titleEn)}</span>
+        <span class="muted scene-sum">${esc(p.summary)}</span></span>
+      </a>`).join('')}` : ''}
     ${groups.map((g) => `<h2 class="section-title">${esc(g.c)}</h2>${g.items.map(sceneCard).join('')}`).join('')}
     <p class="muted center" style="margin:16px 0">生活里看到不会说的东西？<a class="link" href="/">拍一下就知道英文怎么说</a></p>`;
   return layout({
@@ -112,8 +118,8 @@ function renderScene(scene, scenes, origin) {
   });
 }
 
-function renderSitemap(scenes, origin) {
-  const urls = ['/', '/scenes'].concat(scenes.list.map((s) => `/scenes/${s.id}`));
+function renderSitemap(scenes, origin, places) {
+  const urls = ['/', '/scenes'].concat(scenes.list.map((s) => `/scenes/${s.id}`), places ? places.list.map((p) => `/explore/${p.id}`) : []);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${esc(origin + u)}</loc></url>`).join('\n')}

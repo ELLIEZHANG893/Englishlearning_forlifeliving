@@ -117,3 +117,11 @@ web/
   public/          前端：index.html、app.js、js/、styles.css、privacy.html
   test/            接口级测试（内存数据库 + 假模型）
 ```
+
+## 可探索场景（点图学词）
+
+`/explore/supermarket`：第一人称走进超市，在入口、肉类柜台、收银台之间走动，点图上的东西看英文、听发音、收藏进复习，还有「找一找」小游戏。
+
+- 内容在 `content/explore/<id>.json`：每个视角一张图，`hotspots` 是图上的可点区域，`rect` 为 `[x, y, 宽, 高]`（图片像素）。带 `go` 的区域是走到另一个视角。启动时会校验：区域不能出界、跳转目标和图片必须存在。
+- 现在的插画由 `node scripts/draw-supermarket.js` 按 JSON 里的位置生成，改了区域位置要重新跑一遍。
+- 换成实景照片：打开 `/explore/supermarket?edit=1`，选一张照片（只在本机预览，不上传），在图上拖动重新框出每个物品，复制生成的 JSON 替换对应视角，再把照片放到 `public/explore/supermarket/` 下。

@@ -35,7 +35,7 @@ function newLoginCode() {
 }
 const normalizeCode = (code) => String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-function createApi({ db, ai, photos, scenes, limits = {} }) {
+function createApi({ db, ai, photos, scenes, places, limits = {} }) {
   const L = Object.assign({
     newUsersPerIpDaily: 20, // 同一 IP 每天最多新建的匿名账号
     detectPerIpDaily: 60, // 同一 IP 每天最多调用识别模型的次数
@@ -501,8 +501,8 @@ function createApi({ db, ai, photos, scenes, limits = {} }) {
     const pool = due.length ? q('SELECT * FROM cards WHERE user_id = ? ORDER BY created_at DESC LIMIT ?').all(userId, POOL_SIZE).map(asPoolItem) : [];
     const user = loadUser(userId);
     const phraseQs = duePhrases.map((r) => {
-      const scene = scenes && scenes.get(r.scene_id);
-      return { type: 'phrase', phraseId: r.id, en: r.en, zh: r.zh, note: r.note, sceneId: r.scene_id, sceneTitle: scene ? scene.title : '' };
+      const src = sourceInfo(r.scene_id);
+      return { type: 'phrase', phraseId: r.id, en: r.en, zh: r.zh, note: r.note, sceneId: r.scene_id, sceneTitle: src.title };
     });
     return {
       voice: user.voice,
@@ -532,6 +532,17 @@ function createApi({ db, ai, photos, scenes, limits = {} }) {
   }
 
   // ---------- 场景课：收藏句子 ----------
+
+  // 收藏的来源：场景课（scene_id 就是场景 id）或可探索场景（scene_id 为 explore:地点 id）
+  const EXPLORE_PREFIX = 'explore:';
+  function sourceInfo(sceneId) {
+    if (sceneId.startsWith(EXPLORE_PREFIX)) {
+      const p = places && places.get(sceneId.slice(EXPLORE_PREFIX.length));
+      return p ? { title: p.title, icon: p.icon, url: `/explore/${p.id}` } : { title: '', icon: '🔎', url: '/scenes' };
+    }
+    const scene = scenes && scenes.get(sceneId);
+    return scene ? { title: scene.title, icon: scene.icon, url: `/scenes/${scene.id}` } : { title: '', icon: '💬', url: '/scenes' };
+  }
 
   function sceneOf(sceneId) {
     const scene = typeof sceneId === 'string' && scenes && scenes.get(sceneId);
@@ -577,14 +588,50 @@ function createApi({ db, ai, photos, scenes, limits = {} }) {
     const now = Date.now();
     return {
       list: q('SELECT * FROM saved_phrases WHERE user_id = ? ORDER BY created_at DESC').all(userId).map((r) => {
-        const scene = scenes && scenes.get(r.scene_id);
+        const src = sourceInfo(r.scene_id);
         return {
           phraseId: r.id, en: r.en, zh: r.zh, note: r.note, sceneId: r.scene_id,
-          sceneTitle: scene ? scene.title : '', sceneIcon: scene ? scene.icon : '💬',
+          sceneTitle: src.title, sceneIcon: src.icon, sceneUrl: src.url,
           review: { stage: r.stage, due: r.next_review_at <= now, mastered: r.stage >= MASTERED_STAGE }
         };
       })
     };
+  }
+
+  // ---------- 可探索场景：收藏图上点到的词 ----------
+
+  function placeOf(placeId) {
+    const p = typeof placeId === 'string' && places && places.get(placeId);
+    if (!p) throw new AppError('NOT_FOUND', '场景不存在', null, 404);
+    return p;
+  }
+
+  // 返回已收藏的 "视角/区域" 列表
+  function getSavedInPlace(userId, { placeId }) {
+    const p = placeOf(placeId);
+    if (!userId) return { saved: [] };
+    const mine = new Set(q('SELECT en FROM saved_phrases WHERE user_id = ? AND scene_id = ?').all(userId, EXPLORE_PREFIX + p.id).map((r) => r.en));
+    return { saved: places.words(p).filter((w) => mine.has(w.en)).map((w) => `${w.view}/${w.id}`) };
+  }
+
+  function saveWord(userId, { placeId, view, hotspot }) {
+    const p = placeOf(placeId);
+    const w = places.findWord(p, String(view || ''), String(hotspot || ''));
+    if (!w) throw new AppError('BAD_REQUEST', '这里没有可以收藏的词');
+    const now = Date.now();
+    const note = [w.note, w.example ? `${w.example.en}（${w.example.zh}）` : ''].filter(Boolean).join(' · ').slice(0, 300);
+    const r = q(`INSERT OR IGNORE INTO saved_phrases (id, user_id, scene_id, en, zh, note, stage, next_review_at, created_at)
+                 VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)`).run(newId(), userId, EXPLORE_PREFIX + p.id, w.en, w.zh, note, addDays(new Date(now), 1).getTime(), now);
+    if (r.changes) touchStreak(userId, beijingDate());
+    return Object.assign({ added: r.changes }, getSavedInPlace(userId, { placeId: p.id }));
+  }
+
+  function unsaveWord(userId, { placeId, view, hotspot }) {
+    const p = placeOf(placeId);
+    const w = places.findWord(p, String(view || ''), String(hotspot || ''));
+    if (!w) throw new AppError('BAD_REQUEST', '这里没有可以收藏的词');
+    q('DELETE FROM saved_phrases WHERE user_id = ? AND scene_id = ? AND en = ?').run(userId, EXPLORE_PREFIX + p.id, w.en);
+    return getSavedInPlace(userId, { placeId: p.id });
   }
 
   function deletePhrase(userId, { phraseId }) {
@@ -655,6 +702,7 @@ function createApi({ db, ai, photos, scenes, limits = {} }) {
     getCard, listDecks, listCards, updateCard, createDeck, deleteDeck, deleteCard, setVoice,
     getReviewSession, submitReview,
     getSavedInScene, savePhrases, unsavePhrase, listPhrases, deletePhrase,
+    getSavedInPlace, saveWord, unsaveWord,
     shareCard, unshareCard, getSharedCard, publicCard, canViewPhoto
   };
 }

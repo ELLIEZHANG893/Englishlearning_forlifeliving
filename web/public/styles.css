@@ -259,3 +259,52 @@ footer.site a { color: var(--muted); text-decoration: underline; }
 .scene-strip .scene-icon { font-size: 26px; }
 .phrase-q { font-size: 22px; font-weight: 700; margin: 12px 0 4px; }
 @media (min-width: 720px) { .scene-strip { grid-auto-columns: 30%; } }
+
+/* 可探索场景 */
+.explore-card { border: 2px solid var(--accent-soft); }
+.view-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.view-tabs button { padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--muted); font-size: 14px; }
+.view-tabs button.on { background: var(--accent); color: #fff; font-weight: 600; }
+.stage-wrap { margin: 0 -16px 10px; }
+.stage { position: relative; width: 100%; overflow: hidden; background: #EDE6DA; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.stage.fade { animation: stage-in 0.35s ease-out; }
+@keyframes stage-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.stage-hint { padding: 6px 16px 0; font-size: 13px; }
+.hs { position: absolute; border-radius: 8px; border: 2px solid transparent; transition: background 0.15s, border-color 0.15s; cursor: pointer; }
+.hs:hover, .hs:focus-visible { background: rgba(255, 255, 255, 0.18); border-color: rgba(232, 96, 60, 0.6); outline: none; }
+.hs-dot { position: absolute; right: 6%; top: 8%; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85); opacity: 0; }
+.hints .hs:not(.hs-go) { border: 2px dashed rgba(232, 96, 60, 0.75); }
+.hints .hs-dot { opacity: 1; animation: pulse 1.6s infinite; }
+.hs.saved .hs-dot { opacity: 1; background: #F2B705; animation: none; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5); } }
+.hs.sel { border: 3px solid var(--accent); background: rgba(232, 96, 60, 0.12); }
+.hs-label { position: absolute; left: 50%; top: 0; transform: translate(-50%, -110%); background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+.hs-go { border: 0; }
+.go-chip { position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%); background: rgba(43, 36, 32, 0.82); color: #fff; font-size: 13px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; animation: nudge 2s infinite; }
+@keyframes nudge { 0%, 100% { transform: translate(-50%, 100%); } 50% { transform: translate(-50%, 115%); } }
+.quizzing .go-chip { opacity: 0.35; }
+.hs.ok { border: 3px solid var(--good) !important; background: rgba(58, 157, 93, 0.25); }
+.hs.bad { animation: shake 0.35s; border: 3px solid var(--bad) !important; background: rgba(214, 69, 69, 0.2); }
+.hs.reveal { border: 3px dashed var(--good) !important; animation: pulse-box 1s 3; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes pulse-box { 50% { background: rgba(58, 157, 93, 0.3); } }
+.explore-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.word-card { position: relative; border: 2px solid var(--accent-soft); }
+.wc-close { position: absolute; right: 10px; top: 6px; font-size: 24px; color: var(--muted); padding: 2px 8px; }
+.quiz-bar { border: 2px solid var(--good-soft); }
+.quiz-q { font-size: 17px; margin-top: 4px; }
+.quiz-q .en { font-size: 22px; }
+.quiz-msg { margin-top: 4px; }
+.wl-title { font-size: 15px; margin: 10px 0 4px; }
+.wl { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wl button { background: var(--bg); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
+@media (min-width: 720px) {
+  .stage-wrap { margin: 0 0 10px; }
+  .stage { border-radius: var(--radius); }
+  .container:has(#explore) { max-width: 960px; }
+}
+.editing .hs { border: 1px dashed rgba(0, 0, 0, 0.45); }
+.editor-box { position: absolute; border: 2px solid #2C5F9E; background: rgba(44, 95, 158, 0.18); pointer-events: none; }
+.editor-help { padding-left: 18px; margin: 0 0 8px; font-size: 13px; }
+.editor-json { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; margin-top: 8px; }
