@@ -37,7 +37,8 @@ function renderSceneList(scenes, origin, places) {
   });
 }
 
-function renderScene(scene, scenes, origin) {
+function renderScene(scene, scenes, origin, places) {
+  const explore = places ? places.list.find((p) => p.lesson === scene.id) : null;
   const i = scenes.list.indexOf(scene);
   const prev = scenes.list[i - 1];
   const next = scenes.list[i + 1];
@@ -73,6 +74,7 @@ function renderScene(scene, scenes, origin) {
       </div>
     </section>
     <p class="scene-summary">${esc(scene.summary)}</p>
+    ${explore ? `<a class="card explore-link" href="/explore/${esc(explore.id)}"><span class="scene-icon" aria-hidden="true">${esc(explore.icon)}</span><span class="grow"><b>先走进场景看看</b><span class="muted">${esc(explore.title)}：点图上的东西学单词</span></span><span class="muted" aria-hidden="true">›</span></a>` : ''}
 
     <section class="card" id="dialogue">
       <div class="row between"><h2 class="section-title">情景对话</h2><span class="muted">${roleName('A')} ↔ ${roleName('B')}</span></div>

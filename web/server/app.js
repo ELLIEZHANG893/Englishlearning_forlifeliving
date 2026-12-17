@@ -228,7 +228,7 @@ function createApp({ api, photos, scenes, places, options = {} }) {
     m = p.match(/^\/scenes\/([\w-]+)$/);
     if (m) {
       const scene = scenes.get(m[1]);
-      return scene ? sendHtml(res, 200, renderScene(scene, scenes, origin(req))) : sendHtml(res, 404, renderNotFound('这节场景课不存在'));
+      return scene ? sendHtml(res, 200, renderScene(scene, scenes, origin(req), places)) : sendHtml(res, 404, renderNotFound('这节场景课不存在'));
     }
     if (p === '/sitemap.xml') return send(res, 200, renderSitemap(scenes, origin(req), places), { 'Content-Type': 'application/xml; charset=utf-8' });
     return serveStatic(req, res, p);

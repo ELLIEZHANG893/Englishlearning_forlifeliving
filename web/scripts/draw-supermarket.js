@@ -1,38 +1,7 @@
 // 画「逛超市」探索场景的插画（SVG）。每个可点物品画在 content/explore/supermarket.json 里它的 rect 位置，
 // 所以改了位置重新跑一遍即可，插画和可点区域始终对得上。
 //   node scripts/draw-supermarket.js
-const fs = require('fs');
-const path = require('path');
-
-const ROOT = path.join(__dirname, '..');
-const place = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/explore/supermarket.json'), 'utf8'));
-const OUT = path.join(ROOT, 'public/explore/supermarket');
-const FONT = 'Helvetica, Arial, sans-serif';
-
-// 固定种子的随机数，保证每次生成的图一样
-let seed = 7;
-const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-const rr = (a, b) => a + rand() * (b - a);
-const f = (n) => Math.round(n * 10) / 10;
-
-const rect = (x, y, w, h, fill, extra = '') => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${fill}" ${extra}/>`;
-const ell = (cx, cy, rx, ry, fill, extra = '') => `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${fill}" ${extra}/>`;
-const poly = (pts, fill, extra = '') => `<polygon points="${pts.map((p) => p.map(f).join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
-const line = (x1, y1, x2, y2, stroke, w = 2, extra = '') => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
-const text = (x, y, s, size, fill, opts = {}) => `<text x="${f(x)}" y="${f(y)}" font-family="${FONT}" font-size="${size}" fill="${fill}" text-anchor="${opts.anchor || 'middle'}" font-weight="${opts.weight || 'bold'}"${opts.spacing ? ` letter-spacing="${opts.spacing}"` : ''}>${s.replace(/&/g, '&amp;')}</text>`;
-const g = (inner, transform) => `<g transform="${transform}">${inner}</g>`;
-
-// ---------------- 通用部件 ----------------
-
-function sign([x, y, w, h], label) {
-  return [
-    line(x + w * 0.2, y - 120, x + w * 0.2, y, '#6B6B6B', 2),
-    line(x + w * 0.8, y - 120, x + w * 0.8, y, '#6B6B6B', 2),
-    rect(x, y, w, h, '#2F5D50', 'rx="8"'),
-    rect(x + 4, y + 4, w - 8, h - 8, 'none', 'rx="6" stroke="#CFE3D9" stroke-width="2"'),
-    text(x + w / 2, y + h * 0.66, label, Math.min(h * 0.5, 34), '#FFFFFF', { spacing: 2 })
-  ].join('');
-}
+const { rr, rand, f, rect, ell, poly, line, text, g, build } = require('./svg-kit');
 
 // ---------------- 肉 ----------------
 
@@ -448,21 +417,9 @@ function paperBag([x, y, w, h]) {
 
 // ---------------- 组装 ----------------
 
-const ART = Object.assign({}, MEAT, { ticketDispenser, nowServing, scale, aisleMarker, cart, baskets, saleSign, selfCheckout, belt, divider, register, receipt, cardReader, plasticBags, paperBag, none: () => '' });
-const BG = { entrance: entranceBackground, meat: meatBackground, checkout: checkoutBackground };
-const FG = { meat: meatForeground };
-
-fs.mkdirSync(OUT, { recursive: true });
-for (const view of place.views) {
-  let body = BG[view.id]();
-  for (const h of view.hotspots) {
-    if (h.art === 'sign') body += sign(h.rect, h.sign);
-    else if (ART[h.art]) body += ART[h.art](h.rect);
-    else throw new Error(`没有画法：${h.art}`);
-    if (h.price) body += priceTag(h.rect, h.price);
-  }
-  if (FG[view.id]) body += FG[view.id]();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${view.width} ${view.height}" width="${view.width}" height="${view.height}">${body}</svg>\n`;
-  fs.writeFileSync(path.join(OUT, `${view.id}.svg`), svg);
-  console.log(`${view.id}.svg  ${(svg.length / 1024).toFixed(0)} KB`);
-}
+build('supermarket', {
+  art: Object.assign({}, MEAT, { ticketDispenser, nowServing, scale, aisleMarker, cart, baskets, saleSign, selfCheckout, belt, divider, register, receipt, cardReader, plasticBags, paperBag }),
+  bg: { entrance: entranceBackground, meat: meatBackground, checkout: checkoutBackground },
+  fg: { meat: meatForeground },
+  extra: (h) => (h.price ? priceTag(h.rect, h.price) : '')
+});

@@ -308,3 +308,5 @@ footer.site a { color: var(--muted); text-decoration: underline; }
 .editor-box { position: absolute; border: 2px solid #2C5F9E; background: rgba(44, 95, 158, 0.18); pointer-events: none; }
 .editor-help { padding-left: 18px; margin: 0 0 8px; font-size: 13px; }
 .editor-json { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; margin-top: 8px; }
+.explore-link { display: flex; align-items: center; gap: 12px; border: 2px solid var(--accent-soft); color: inherit; text-decoration: none; }
+.explore-link .grow { display: flex; flex-direction: column; }

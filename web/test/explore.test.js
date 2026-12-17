@@ -58,13 +58,29 @@ test('超市场景能加载：3 个视角，肉柜至少 10 种肉，每种都�
   assert.deepEqual(files.sort(), [...index.places].sort());
 });
 
-test('生成的插画和当前内容一致（改了区域位置要重新跑 draw-supermarket.js）', () => {
+test('生成的插画和当前内容一致（改了区域位置要重新跑 scripts/draw-<场景>.js）', () => {
   // 每个肉的价格签都画进了图里，说明 SVG 是按当前 JSON 生成的
-  for (const v of places.get('supermarket').views) {
+  for (const v of places.list.flatMap((p) => p.views)) {
     const svg = fs.readFileSync(path.join(PUBLIC, v.image), 'utf8');
     assert.match(svg, new RegExp(`viewBox="0 0 ${v.width} ${v.height}"`));
     for (const h of v.hotspots) if (h.price) assert.ok(svg.includes(`>${h.price}<`), `${v.id}/${h.id} 的价格没画进图里`);
   }
+});
+
+test('餐厅场景：牛排五种熟度、五种鸡蛋做法都能点，对话课双向链接', async () => {
+  const p = places.get('restaurant');
+  assert.equal(p.lesson, 'ordering-at-a-restaurant');
+  const en = (viewId) => p.views.find((v) => v.id === viewId).hotspots.filter((h) => h.en).map((h) => h.en);
+  for (const w of ['rare', 'medium rare', 'medium', 'medium well', 'well done', 'sunny-side up', 'over easy', 'scrambled', 'poached', 'hard-boiled']) {
+    assert.ok(en('menu').includes(w), w);
+  }
+  assert.ok(en('table').includes('the check'));
+  // 每节对话课最多对应一个探索场景，对话课页面能链到它
+  const lessons = places.list.map((x) => x.lesson);
+  assert.equal(new Set(lessons).size, lessons.length);
+  const c = client();
+  assert.match((await c('GET', '/scenes/ordering-at-a-restaurant')).body, /href="\/explore\/restaurant"/);
+  assert.doesNotMatch((await c('GET', '/scenes/coffee-shop')).body, /explore-link/);
 });
 
 test('内容校验会拦下不合格的场景', () => {
